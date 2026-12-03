@@ -1,39 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import { Church, Clock3, FileText, HandHeart, UserCog, Users } from 'lucide-react'
 import EHCCI_Logo from '../assets/EHCCI_Logo.png'
-
-const sections = [
-  {
-    title: 'Main Menu',
-    links: [
-      { to: '/dashboard', label: 'Dashboard', Icon: Church },
-    ],
-  },
-
-  {
-    title: 'Services',
-    links: [
-      { to: '/sunday-service', label: 'Sunday Service', Icon: HandHeart },
-      { to: '/prayer-gathering', label: 'Prayer Gathering', Icon: Church },
-      { to: '/cell-group', label: 'Cell Group', Icon: Users },
-    ],
-  },
-
-  {
-    title: 'Records and History',
-    links: [
-      { to: '/Reports', label: 'Reports', Icon: FileText },
-      { to: '/Attendance History', label: 'Attendance History', Icon: Clock3 },
-    ],
-  },
-
-  {
-    title: 'Administration',
-    links: [
-      { to: '/User Management', label: 'User Management', Icon: UserCog },
-    ],
-  },
-]
+import { sections } from '../data/sidebarData'
 
 function Sidebar({ open, onClose }) {
   return (
@@ -61,10 +28,10 @@ function Sidebar({ open, onClose }) {
           </img>
 
           <div className="flex flex-col gap-1">
-            <h2 className="font-bold text-xl text-slate-700 leading-none">
+            <h2 className="font-bold font-manrope text-xl text-slate-700 leading-none">
               EHCCI
             </h2>
-            <span className="font-medium text-xs text-slate-600 leading-none">
+            <span className="font-medium font-manrope text-xs text-slate-600 leading-none">
               Church Management System
             </span>
           </div>
@@ -72,9 +39,9 @@ function Sidebar({ open, onClose }) {
 
         <nav className="flex flex-col gap-6 py-2">
           {sections.map(({title, links}) => (
-            <div key={title} className="flex flex-col gap-1">  
+            <div key={title} className="flex flex-col gap-1 font-manrope">  
   
-              <span className="px-3 mb-0.5 text-xs font-semibold uppercase  text-slate-400">
+              <span className="px-3 mb-0.5 text-xs font-semibold uppercase  text-slate-400 font-manrope">
                 {title}
               </span>
 
@@ -88,7 +55,7 @@ function Sidebar({ open, onClose }) {
                     `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
                       isActive
                       ? 'bg-bgButton/70 text-white'
-                      : 'text-gray-700 hover:bg-bgButton/20'
+                      : 'text-gray-700 hover:bg-bgButton/10'
                     }`
                   }
                 >

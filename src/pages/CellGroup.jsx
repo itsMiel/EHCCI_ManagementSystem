@@ -1,78 +1,91 @@
 import { useState } from 'react'
 
-import Icon from '../components/Icon'
 import CellGroup_Banner from '../assets/CellGroup_Bannner.png'
 
+import PageBanner from '../components/PageBanner'
 import StatCard from '../components/StatCard'
 import TotalCard from '../components/TotalCard'
 import Searchbar from '../components/Searchbar'
+import FilterTab from '../components/FilterTab'
 import CellGroupCards from '../components/CellGroupCards'
+import FloatingButton from '../components/FloatingButton'
+import FloatingButtonMenu from '../components/FloatingButtonMenu'
+import ViewCellGroup from '../components/modals/ViewCellGroup'
+import {
+  filterCellGroupMembers,
+  CELL_GROUP_ADD_OPTIONS,
+  CELL_GROUP_FILTER_OPTIONS,
+} from '../components/utils/ViewCellgroupUtils'
 
+import { cellGroups } from '../data/members'
 import { cellGroup } from '../data/summaryCards'
-
-const cellGroups = [
-  {
-    id: 1,
-    name: 'Jimwell Gallano',
-    address: 'Pacac, Guimba, Nueva Ecija',
-    role: 'Cell Group Leader',
-  },
-]
 
 function CellGroup() {
   const [search, setSearch] = useState('')
-  const filteredCellGroups = cellGroups.filter((group) =>
-    group.name.toLowerCase().includes(search.toLowerCase())
+  const [selectedFilter, setSelectedFilter] = useState('All')
+  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false)
+  const [activeAddModal, setActiveAddModal] = useState(null)
+
+  const filteredCellGroups = filterCellGroupMembers(
+    cellGroups,
+    search,
+    selectedFilter
   )
 
   return (
     <main className="min-h-dvh w-full bg-cream">
-      <div className="px-3 py-5 sm:px-4 lg:px-8">
-        <div className="relative mt-12 w-full rounded-lg shadow-sm">
-          <img
-            src={CellGroup_Banner}
-            alt="Cell group members"
-            className="block h-28 w-full rounded-lg object-cover object-center opacity-40 sm:h-64 lg:h-80"
-          />
+      <div className="pt-5 sm:px-4 lg:px-8">
+        <PageBanner
+          image={CellGroup_Banner}
+          imageAlt="Cell group members"
+          title="Cell Group"
+          description="Grow in faith, strengthen your relationship with God, and connect through fellowship and prayer with your cell group."
+        />
 
-          <div className="absolute inset-0 flex flex-row items-center justify-center gap-3 px-4 text-left sm:px-8 lg:px-12">
-            <div className="flex h-12 w-12 shrink-0 justify-center items-center rounded-full bg-icon-bg/50 p-2">
-              <Icon name="users" className="shrink-0 text-2xl text-icon-color" />
+        <div className="relative min-h-screen z-10 -mt-4 sm:-mx-4 lg:-mx-8 rounded-t-2xl bg-cards-background shadow-[0_-4px_10px_rgba(0,0,0,0.12)] p-3">
+          <div className="mt-2 flex flex-col gap-1.5">
+            <TotalCard {...cellGroup.total} />
+            <StatCard stats={cellGroup.stats} />
+
+            <div className=" mt-5 flex flex-col gap-3">
+              <Searchbar value={search} onChange={setSearch} showFilter={false} />
+              <FilterTab
+                options={CELL_GROUP_FILTER_OPTIONS}
+                selected={selectedFilter}
+                onSelect={setSelectedFilter}
+              />
             </div>
 
-            <div className="flex flex-col">
-              <h1 className="text-xl font-bold text-slate-700 sm:text-3xl lg:text-4xl">
-                Cell Group
-              </h1>
-
-              <p className="mt-1 max-w-xs text-xs font-normal text-slate-400">
-                Grow in faith, strengthen your relationship with God, 
-                and connect through fellowship and prayer with your cell group.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-col gap-1.5">
-          <TotalCard {...cellGroup.total} />
-          <StatCard stats={cellGroup.stats} />
-
-          <div className=" mt-5 flex flex-col gap-3">
-            <Searchbar value={search} onChange={setSearch} showFilter={false} />
-          </div>
-
-          <div className="mt-5">
-            <h2 className="mb-2 text-base font-medium text-slate-700">
-              Cell Group List
-            </h2>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {filteredCellGroups.map((group) => (
-                <CellGroupCards key={group.id} {...group} />
-              ))}
+            <div className="mt-5">
+              <h2 className="mb-2 text-base font-medium text-slate-700">
+                Cell Group List
+              </h2>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {filteredCellGroups.map((group) => (
+                  <CellGroupCards
+                    key={group.id}
+                    {...group}
+                    onViewAll={() => setActiveAddModal('view')}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <FloatingButtonMenu 
+        isOpen={isAddMenuOpen}
+        options={CELL_GROUP_ADD_OPTIONS}
+        onClose={() => setIsAddMenuOpen(false)}
+        onSelect={(modal) => {
+          setIsAddMenuOpen(false)
+          setActiveAddModal(modal)
+        }}
+      />
+      <FloatingButton onClick={() => setIsAddMenuOpen((open) => !open)} />
+      {activeAddModal === 'view' && (
+        <ViewCellGroup onClose={() => setActiveAddModal(null)} />
+      )}
     </main>
   )
 }

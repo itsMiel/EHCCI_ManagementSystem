@@ -8,6 +8,7 @@ import {
   Search,
   Filter,
   Calendar,
+  MapPin,
 } from 'lucide-react'
 
 const icons = {
@@ -20,6 +21,7 @@ const icons = {
   search: Search,
   filter: Filter,
   calendar: Calendar,
+  'map-pin': MapPin,
 }
 
 function Icon({ name, ...props }) {

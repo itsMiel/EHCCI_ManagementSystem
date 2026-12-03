@@ -5,6 +5,7 @@ import SundayService from './pages/SundayService'
 import PrayerGathering from './pages/PrayerGathering'
 import CellGroup from './pages/CellGroup'
 import Dashboard from './pages/Dashboard'
+import Administration from './pages/Administration'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/sunday-service" element={<SundayService />} />
         <Route path="/prayer-gathering" element={<PrayerGathering />} />
         <Route path="/cell-group" element={<CellGroup />} />
+        <Route path="/administration" element={<Administration/>} /> 
       </Route>
     </Routes>
   )

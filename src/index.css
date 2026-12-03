@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
+  --font-manrope: "Manrope", sans-Serif;
+  --font-inter: "Inter", sans-Serif;
+
   --color-cream: #F7F2EA;
-  --color-textColor: #8F7D65;
 
   --color-header-background: #F9FAFB;
   --color-cards-background: #F9FAFB;
@@ -18,4 +20,6 @@
 
   --color-bgColor: #F6F6F6;
   --color-bgButton: #B54E0B;
+  --color-textColor: #B54E0B;
+  --color-borderColor: #B54E0B;
 }

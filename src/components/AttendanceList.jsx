@@ -3,7 +3,7 @@ import AttendanceTable from './AttendanceTable'
 function AttendanceList({ rows = [] }) {
   return (
     <section>
-      <h2 className="mb-2 mt-5 text-base font-medium text-slate-700">
+      <h2 className="mb-2 mt-5 text-sm font-semibold text-slate-700 font-manrope">
         Attendance List
       </h2>
 

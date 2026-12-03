@@ -72,3 +72,61 @@ export const cellGroup = {
     },
   ],
 }
+
+{/*Administration*/}
+export const administration = {
+  total: {
+    icon: 'users',
+    label: 'Total Accounts',
+    value: '0'
+  },
+
+  stats: [
+    {
+      id: 1,
+      label: 'Pastor',
+      value: '0'
+    },
+
+    {
+      id: 2,
+      label: 'Leader',
+      value: '0'
+    },
+
+    {
+      id: 3,
+      label: 'Pending',
+      value: '0'
+    }
+  ]
+}
+
+{/*Administration*/}
+export const administrationUtils  = {
+  total: {
+    icon: 'users',
+    label: 'Total Accounts',
+    value: '0'
+  },
+
+  stats: [
+    {
+      id: 1,
+      label: 'Pastor',
+      value: '0'
+    },
+
+    {
+      id: 2,
+      label: 'Leader',
+      value: '0'
+    },
+
+    {
+      id: 3,
+      label: 'Pending',
+      value: '0'
+    }
+  ]
+}

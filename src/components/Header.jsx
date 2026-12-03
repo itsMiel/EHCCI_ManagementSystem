@@ -1,4 +1,5 @@
 import Icon from './Icon'
+import Profile_Avatar from '../assets/Profile_Avatar.png'
 
 function Header({ onMenuClick, sidebarOpen }) {
   return (
@@ -36,8 +37,12 @@ function Header({ onMenuClick, sidebarOpen }) {
               type="button"
               className="flex items-center gap-2">
 
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 cursor-pointer">
-                  <Icon name="user"/>
+                <span className="h-7 w-7 overflow-hidden rounded-full">
+                  <img
+                    src={Profile_Avatar}
+                    alt="User profile"
+                    className="h-full w-full scale-[1.2] object-cover"
+                  />
                 </span>
 
                 <div className="flex flex-col text-left">

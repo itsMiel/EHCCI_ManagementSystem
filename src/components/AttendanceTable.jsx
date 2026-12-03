@@ -1,8 +1,4 @@
-const badgeStyles = {
-  Kid: 'bg-green-100 text-green-700',
-  Youth: 'bg-blue-100 text-blue-700',
-  Parent: 'bg-pink-100 text-pink-700',
-}
+import CategoryBadge from './CategoryBadge'
 
 function AttendanceTable({ name, contact, address, time, category }) {
   return (
@@ -12,24 +8,18 @@ function AttendanceTable({ name, contact, address, time, category }) {
       </span>
 
       <dl className="p-1 grid grid-cols-[4.5rem_1fr] gap-y-1.5 text-sm">
-        <dt className="text-xs text-slate-500">Name:</dt>
-        <dd className="font-medium text-slate-700">{name}</dd>
+        <dt className="text-xs text-slate-500 font-inter">Name:</dt>
+        <dd className="font-medium text-slate-700 font-inter">{name}</dd>
 
-        <dt className="text-xs text-slate-500">Contact:</dt>
-        <dd className="font-medium text-slate-700">{contact}</dd>
+        <dt className="text-xs text-slate-500 font-inter">Contact:</dt>
+        <dd className="font-medium text-slate-700 font-inter">{contact}</dd>
 
-        <dt className="text-xs text-slate-500">Address:</dt>
-        <dd className="font-medium text-slate-700">{address}</dd>
+        <dt className="text-xs text-slate-500 font-inter">Address:</dt>
+        <dd className="font-medium text-slate-700 font-inter">{address}</dd>
       </dl>
 
       <div className="border-t border-border mt-3 pt-1">
-        <span
-          className={`absolute bottom-3 right-3 rounded-full px-3 py-0.5 text-xs font-medium ${
-            badgeStyles[category] ?? 'bg-slate-200 text-slate-700'
-          }`}
-        >
-          {category}
-        </span>
+        <CategoryBadge category={category} className="absolute bottom-3 right-3 font-inter" />
       </div>
     </div>
   )
