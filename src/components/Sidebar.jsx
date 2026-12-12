@@ -16,7 +16,7 @@ function Sidebar({ open, onClose }) {
 
       <aside
         id="site-sidebar"
-        className={`fixed bottom-0 left-0 top-0 z-50 w-64 bg-sidebar-background shadow-sm p-2 transition-transform duration-300 ${
+        className={`fixed bottom-0 left-0 top-0 z-50 w-64 bg-sidebar-background p-2 shadow-sm transition-transform duration-300 ${
           open ? 'translate-x-0' : '-translate-x-full'
         } md:translate-x-0`}
       >
@@ -39,7 +39,7 @@ function Sidebar({ open, onClose }) {
 
         <nav className="flex flex-col gap-6 py-2">
           {sections.map(({title, links}) => (
-            <div key={title} className="flex flex-col gap-1 font-manrope">  
+            <div key={title} className="flex flex-col font-manrope">  
   
               <span className="px-3 mb-0.5 text-xs font-semibold uppercase  text-slate-400 font-manrope">
                 {title}
@@ -59,9 +59,20 @@ function Sidebar({ open, onClose }) {
                     }`
                   }
                 >
-
-                    <Icon size={18} aria-hidden="true" />
-                    {label}
+                  {({ isActive }) => (
+                    <>
+                      <div className="bg-icon-bg/30 p-2 rounded-xl">
+                        <Icon
+                          size={18}
+                          strokeWidth={1.75}
+                          fill="currentColor"
+                          className={isActive ? 'text-white' : 'text-icon-color'}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      {label}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </div>

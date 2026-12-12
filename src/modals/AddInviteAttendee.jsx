@@ -1,6 +1,6 @@
-  import ModalHeader from '../ModalHeader'
-  import AttendeeForm from '../AttendeeForm'
-  import { useAddInviteAttendeeScrollLock } from '../utils/AddIniviteAttendeeUtils'
+  import ModalHeader from '../components/ModalHeader'
+  import AttendeeForm from '../components/AttendeeForm'
+import { useAddInviteAttendeeScrollLock } from '../utils/attendee/AddInviteAttendeeUtils'
 
   function AddInviteAttendee({ isOpen, onClose, onSubmit }) {
     useAddInviteAttendeeScrollLock(isOpen)

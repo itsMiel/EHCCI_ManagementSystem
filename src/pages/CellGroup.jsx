@@ -8,14 +8,19 @@ import TotalCard from '../components/TotalCard'
 import Searchbar from '../components/Searchbar'
 import FilterTab from '../components/FilterTab'
 import CellGroupCards from '../components/CellGroupCards'
+import Pagination from '../components/Pagination'
 import FloatingButton from '../components/FloatingButton'
-import FloatingButtonMenu from '../components/FloatingButtonMenu'
-import ViewCellGroup from '../components/modals/ViewCellGroup'
+import AddCellGroup from '../modals/AddCellGroup'
+import ViewCellGroup from '../modals/ViewCellGroup'
 import {
   filterCellGroupMembers,
-  CELL_GROUP_ADD_OPTIONS,
   CELL_GROUP_FILTER_OPTIONS,
-} from '../components/utils/ViewCellgroupUtils'
+} from '../utils/cell-group/ViewCellGroupUtils'
+import { createCellGroupHandlers } from '../utils/cell-group/CellGroupUtils'
+import {
+  getPaginationData,
+  PAGINATION_PAGE_SIZE,
+} from '../utils/shared/PaginationUtils'
 
 import { cellGroups } from '../data/members'
 import { cellGroup } from '../data/summaryCards'
@@ -23,14 +28,26 @@ import { cellGroup } from '../data/summaryCards'
 function CellGroup() {
   const [search, setSearch] = useState('')
   const [selectedFilter, setSelectedFilter] = useState('All')
-  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false)
+  const [page, setPage] = useState(1)
   const [activeAddModal, setActiveAddModal] = useState(null)
+  const [groups, setGroups] = useState(cellGroups)
+  const {
+    handleAddCellGroup,
+    handleOpenAddCellGroup,
+    handleOpenViewCellGroup,
+    handleCloseCellGroupModal,
+  } = createCellGroupHandlers(setGroups, setActiveAddModal)
 
   const filteredCellGroups = filterCellGroupMembers(
-    cellGroups,
+    groups,
     search,
     selectedFilter
   )
+  const {
+    totalPages,
+    currentPage,
+    paginatedItems: paginatedCellGroups,
+  } = getPaginationData(filteredCellGroups, page)
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -42,17 +59,26 @@ function CellGroup() {
           description="Grow in faith, strengthen your relationship with God, and connect through fellowship and prayer with your cell group."
         />
 
-        <div className="relative min-h-screen z-10 -mt-4 sm:-mx-4 lg:-mx-8 rounded-t-2xl bg-cards-background shadow-[0_-4px_10px_rgba(0,0,0,0.12)] p-3">
-          <div className="mt-2 flex flex-col gap-1.5">
+        <div className="relative z-10 -mt-4 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
+          <Searchbar
+            value={search}
+            onChange={(value) => {
+              setSearch(value)
+              setPage(1)
+            }}
+          />
+          <div className="mt-4 flex flex-1 flex-col gap-1.5">
             <TotalCard {...cellGroup.total} />
             <StatCard stats={cellGroup.stats} />
 
             <div className=" mt-5 flex flex-col gap-3">
-              <Searchbar value={search} onChange={setSearch} showFilter={false} />
               <FilterTab
                 options={CELL_GROUP_FILTER_OPTIONS}
                 selected={selectedFilter}
-                onSelect={setSelectedFilter}
+                onSelect={(value) => {
+                  setSelectedFilter(value)
+                  setPage(1)
+                }}
               />
             </div>
 
@@ -61,30 +87,44 @@ function CellGroup() {
                 Cell Group List
               </h2>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {filteredCellGroups.map((group) => (
+                {paginatedCellGroups.map((group) => (
                   <CellGroupCards
                     key={group.id}
                     {...group}
-                    onViewAll={() => setActiveAddModal('view')}
+                    onViewAll={handleOpenViewCellGroup}
                   />
                 ))}
               </div>
             </div>
+
+            <div className="mt-auto pt-3">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                totalItems={filteredCellGroups.length}
+                pageSize={PAGINATION_PAGE_SIZE}
+                onPageChange={(direction) =>
+                  setPage(
+                    Math.max(1, Math.min(totalPages, currentPage + direction))
+                  )
+                }
+              />
+            </div>
           </div>
         </div>
       </div>
-      <FloatingButtonMenu 
-        isOpen={isAddMenuOpen}
-        options={CELL_GROUP_ADD_OPTIONS}
-        onClose={() => setIsAddMenuOpen(false)}
-        onSelect={(modal) => {
-          setIsAddMenuOpen(false)
-          setActiveAddModal(modal)
-        }}
+      <FloatingButton
+        isOpen={activeAddModal === 'add-cell-group'}
+        onClick={handleOpenAddCellGroup}
       />
-      <FloatingButton onClick={() => setIsAddMenuOpen((open) => !open)} />
       {activeAddModal === 'view' && (
-        <ViewCellGroup onClose={() => setActiveAddModal(null)} />
+        <ViewCellGroup onClose={handleCloseCellGroupModal} />
+      )}
+      {activeAddModal === 'add-cell-group' && (
+        <AddCellGroup
+          onClose={handleCloseCellGroupModal}
+          onSubmit={handleAddCellGroup}
+        />
       )}
     </main>
   )

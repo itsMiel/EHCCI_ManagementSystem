@@ -7,15 +7,22 @@ function AttendanceList({ rows = [] }) {
         Attendance List
       </h2>
 
-      <div className="flex flex-col gap-1.5 pb-24">
-        {rows.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-500">
-            No Attendance Found!
+      {rows.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-1 rounded-2xl bg-bgColor p-8 shadow-sm">
+          <span className="text-base font-semibold text-slate-500 font-inter">
+            No attendance records yet.
+          </span>
+          <p className="text-sm text-slate-400 font-inter">
+            Add attendee to get started.
           </p>
-        ) : (
-          rows.map((member) => <AttendanceTable key={member.id} {...member} />)
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-1.5 pb-24">
+          {rows.map((member) => (
+            <AttendanceTable key={member.id} {...member} />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

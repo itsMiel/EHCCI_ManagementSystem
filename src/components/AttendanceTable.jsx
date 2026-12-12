@@ -2,13 +2,12 @@ import CategoryBadge from './CategoryBadge'
 
 function AttendanceTable({ name, contact, address, time, category }) {
   return (
-    <div className="relative rounded-xl border border-border bg-white px-4 py-3 pb-10">
+    <div className="relative rounded-2xl border border-border bg-white px-4 py-3 pb-10">
       <span className="absolute right-3 top-2 text-xs text-slate-500">
         {time}
       </span>
 
-      <dl className="p-1 grid grid-cols-[4.5rem_1fr] gap-y-1.5 text-sm">
-        <dt className="text-xs text-slate-500 font-inter">Name:</dt>
+      <dl className="p-1 grid grid-cols-[4.5rem_1fr] items-baseline gap-y-1.5 text-sm">        <dt className="text-xs text-slate-500 font-inter">Name:</dt>
         <dd className="font-medium text-slate-700 font-inter">{name}</dd>
 
         <dt className="text-xs text-slate-500 font-inter">Contact:</dt>

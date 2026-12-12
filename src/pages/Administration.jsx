@@ -5,15 +5,20 @@ import TotalCard from '../components/TotalCard'
 import StatCard from '../components/StatCard'
 import Searchbar from '../components/Searchbar'
 import FilterTab from '../components/FilterTab'
-import ReviewUserAccount from '../components/modals/ReviewUserAccount'
-import ViewUserAccount from '../components/modals/ViewUserAccount'
+import ReviewUserAccount from '../modals/ReviewUserAccount'
+import ViewUserAccount from '../modals/ViewUserAccount'
 import AccountList from '../components/AccountList'
+import Pagination from '../components/Pagination'
 import {
   ADMINISTRATION_FILTER_OPTIONS,
-  createAdministrationAccountHandlers,
+  createAdministrationPageHandlers,
   filterAdministrationAccounts,
   getAdministrationStats,
-} from '../components/utils/AdministrationUtils'
+} from '../utils/administration/AdministrationUtils'
+import {
+  getPaginationData,
+  PAGINATION_PAGE_SIZE,
+} from '../utils/shared/PaginationUtils'
 
 import { Account } from '../data/members'
 
@@ -23,23 +28,31 @@ import SundayService_Banner from '../assets/SundayService_Banner.png'
 function Administration() {
   const [search, setSearch] = useState('')
   const [selectedFilter, setSelectedFilter] = useState('All')
+  const [page, setPage] = useState(1)
   const [activeModal, setActiveModal] = useState(null)
   const [selectedAccount, setSelectedAccount] = useState(null)
   const [accounts, setAccounts] = useState(Account)
 
-  const closeAccountModal = () => {
-    setActiveModal(null)
-    setSelectedAccount(null)
-  }
-
-  const { handleReject, handleAccept, handleSetInactive } =
-    createAdministrationAccountHandlers(setAccounts, closeAccountModal)
+  const {
+    closeAccountModal,
+    handleReviewAccount,
+    handleViewAccount,
+    handleReject,
+    handleAccept,
+    handleSetInactive,
+  } = createAdministrationPageHandlers(
+    setAccounts,
+    setActiveModal,
+    setSelectedAccount
+  )
 
   const filteredAccounts = filterAdministrationAccounts(
     accounts,
     search,
     selectedFilter
   )
+  const { totalPages, currentPage, paginatedItems: paginatedAccounts } =
+    getPaginationData(filteredAccounts, page)
   const stats = getAdministrationStats(accounts)
 
   return (
@@ -52,32 +65,49 @@ function Administration() {
           description="Manage user accounts and review pending requests."
         />
 
-        <div className="relative min-h-screen z-10 -mt-4 sm:-mx-4 lg:-mx-8 rounded-t-2xl bg-cards-background shadow-[0_-4px_10px_rgba(0,0,0,0.12)] p-3">
-          <div className="mt-2 flex flex-col gap-1.5">
+        <div className="relative z-10 -mt-4 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
+          <Searchbar
+            value={search}
+            onChange={(value) => {
+              setSearch(value)
+              setPage(1)
+            }}
+          />
+          <div className="mt-4 flex flex-1 flex-col gap-1.5">
             <TotalCard {...administration.total} value={String(accounts.length)} />
             <StatCard stats={stats} />
 
             <div className="mt-5 flex flex-col gap-3">
-              <Searchbar value={search} onChange={setSearch} />
               <FilterTab
                 options={ADMINISTRATION_FILTER_OPTIONS}
                 selected={selectedFilter}
-                onSelect={setSelectedFilter}
+                onSelect={(value) => {
+                  setSelectedFilter(value)
+                  setPage(1)
+                }}
               />
             </div>
+
+            <AccountList
+              rows={paginatedAccounts}
+              onReview={handleReviewAccount}
+              onView={handleViewAccount}
+            />
           </div>
 
-          <AccountList
-            rows={filteredAccounts}
-            onReview={(account) => {
-              setSelectedAccount(account)
-              setActiveModal('review')
-            }}
-            onView={(account) => {
-              setSelectedAccount(account)
-              setActiveModal('view')
-            }}
-          />
+          <div className="mt-auto pt-3">
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalItems={filteredAccounts.length}
+              pageSize={PAGINATION_PAGE_SIZE}
+              onPageChange={(direction) =>
+                setPage(
+                  Math.max(1, Math.min(totalPages, currentPage + direction))
+                )
+              }
+            />
+          </div>
         </div>
       </div>
 

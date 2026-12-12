@@ -1,11 +1,24 @@
+import { dashboard } from '../data/summaryCards'
+import OverallStats from '../components/OverallStats'
+
 function Dashboard() {
   return (
-    <main className="min-h-dvh w-full bg-cream">
-      <div className="px-3 pt-24 sm:px-4 lg:px-8">
-        <h1 className="text-2xl font-bold text-slate-700">Dashboard</h1>
-        <p className="mt-2 text-sm text-slate-500">
-          Select a section from the sidebar to view attendance.
-        </p>
+    <main className="min-h-dvh w-full bg-cream px-3 pt-16">
+      <div className="mt-6 pb-8">
+        <h2 className="mb-2 text-lg font-semibold text-slate-700 font-manrope">
+          Overall Statistics
+        </h2>
+        <div className="grid gap-1.5 md:grid-cols-2">
+          {dashboard.map((item) => (
+            <OverallStats
+              key={item.id}
+              Icon={item.Icon}
+              title={item.title}
+              subtitle={item.latestDate}
+              value={item.total.value}
+            />
+          ))}
+        </div>
       </div>
     </main>
   )

@@ -31,7 +31,7 @@ A web-based Church Attendance Management System developed to help manage church 
 2. Navigate to the frontend directory:
 
    ```bash
-   cd EHCCI_ManagementSystem/frontend
+   cd C:/Users/USER/PreojectsE/HCCI_ManagementSystem/frontend
    ```
 
 3. Install dependencies:

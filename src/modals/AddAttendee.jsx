@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import Searchbar from '../Searchbar'
-import ModalHeader from '../ModalHeader'
-import { attendee } from '../../data/members'
-import AttendeeSelectionList from '../AttendeeSelectionList'
-import AttendeeForm from '../AttendeeForm'
+import Searchbar from '../components/Searchbar'
+import ModalHeader from '../components/ModalHeader'
+import { attendee } from '../data/members'
+import AttendeeSelectionList from '../components/AttendeeSelectionList'
+import AttendeeForm from '../components/AttendeeForm'
 import {
   filterAttendees,
   useAddAttendeeScrollLock,
-} from '../utils/AddAttendeeUtils'
+} from '../utils/attendee/AddAttendeeUtils'
 
 function AddAttendee({ isOpen, onClose, onSubmit}) { 
   const [search, setSearch] = useState('')

@@ -1,5 +1,21 @@
 import { useEffect } from 'react'
 
+export function createViewUserAccountHandlers(
+  account,
+  onClose,
+  onSetInactive
+) {
+  return {
+    handleSubmit: (event) => {
+      event.preventDefault()
+      onSetInactive(account)
+    },
+    handleBackdropClick: (event) => {
+      if (event.target === event.currentTarget) onClose()
+    },
+  }
+}
+
 export function useViewUserAccountScrollLock(isOpen) {
   useEffect(() => {
     if (!isOpen) return

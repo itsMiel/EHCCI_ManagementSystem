@@ -1,22 +1,30 @@
-import ModalHeader from '../ModalHeader'
-import { useViewUserAccountScrollLock } from '../utils/ViewUserAccountUtils'
-import UserProfile from '../UserProfile'
-import PersonalInformation from '../PersonalInformation'
-import AccountInformation from '../AccountInformation'
+import ModalHeader from '../components/ModalHeader'
+import {
+  createViewUserAccountHandlers,
+  useViewUserAccountScrollLock,
+} from '../utils/administration/ViewUserAccountUtils'
+import UserProfile from '../components/UserProfile'
+import PersonalInformation from '../components/PersonalInformation'
+import AccountInformation from '../components/AccountInformation'
+import FormAction from '../components/FormAction'
 
 function ViewUserAccount({ isOpen, onClose, onSetInactive, account }) {
   useViewUserAccountScrollLock(isOpen)
 
   if (!isOpen || !account) return null
 
+  const { handleSubmit, handleBackdropClick } = createViewUserAccountHandlers(
+    account,
+    onClose,
+    onSetInactive
+  )
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="View User Account"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose()
-      }}
+      onClick={handleBackdropClick}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/40 px-1.5 pt-12 pb-5"
     >
       <div className="flex h-auto w-full max-w-lg flex-col gap-4 rounded-xl bg-white px-4 py-3 shadow-xl">
@@ -62,23 +70,9 @@ function ViewUserAccount({ isOpen, onClose, onSetInactive, account }) {
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-borderColor bg-transparent px-4 py-2 text-sm font-medium text-textColor hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
-          >
-            Close
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSetInactive(account)}
-            className="rounded-lg bg-bgButton px-4 py-2 text-sm font-medium text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
-          >
-            Set Inactive
-          </button>
-        </div>
+        <form onSubmit={handleSubmit}>
+          <FormAction onCancel={onClose} SubmitLabel="Set Inactive" />
+        </form>
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
 import Profile_Avatar from '../assets/Profile_Avatar.png'
 import CategoryBadge from './CategoryBadge'
 
-function CellGroupCards({ name, address, role, onViewAll }) {
+function CellGroupCards({ groupName, name, address, role, onViewAll }) {
   return (
     <div className="min-w-0 rounded-xl px-3 py-2 border border-border bg-cards-background shadow-xs">
       <div className="flex flex-col gap-3 p-2">
@@ -26,7 +26,9 @@ function CellGroupCards({ name, address, role, onViewAll }) {
           <div className="h-10 w-10 rounded-md bg-icon-color/70" />
 
           <div className="flex flex-col">
-            <h2 className="text-md font-semibold text-slate-700 font-manrope">Cell Group A</h2>
+            <h2 className="text-md font-semibold text-slate-700 font-manrope">
+              {groupName || 'Cell Group A'}
+            </h2>
             <span className="text-xs font-normal text-slate-400 font-inter">Growing together in christ</span>
           </div>
         </div>
@@ -37,9 +39,9 @@ function CellGroupCards({ name, address, role, onViewAll }) {
             <span className="text-2xl text-slate-700 font-bold leading-none text-center font-manrope">0</span>
           </div>
           <button
-            type="button"
+            type="button" 
             onClick={onViewAll}
-            className="font-inter rounded-md bg-bgButton px-3 py-2 text-xs font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
+            className="font-inter rounded-md bg-bgButton px-3 py-2 text-xs font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton cursor-pointer"
           >
               View All
           </button>

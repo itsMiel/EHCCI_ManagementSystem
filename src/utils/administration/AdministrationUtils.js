@@ -70,3 +70,27 @@ export function createAdministrationAccountHandlers(
     },
   }
 }
+
+export function createAdministrationPageHandlers(
+  setAccounts,
+  setActiveModal,
+  setSelectedAccount
+) {
+  const closeAccountModal = () => {
+    setActiveModal(null)
+    setSelectedAccount(null)
+  }
+
+  return {
+    closeAccountModal,
+    handleReviewAccount: (account) => {
+      setSelectedAccount(account)
+      setActiveModal('review')
+    },
+    handleViewAccount: (account) => {
+      setSelectedAccount(account)
+      setActiveModal('view')
+    },
+    ...createAdministrationAccountHandlers(setAccounts, closeAccountModal),
+  }
+}

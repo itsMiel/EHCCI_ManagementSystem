@@ -28,7 +28,7 @@ export const members = [
 export const cellGroups = [
   {
     id: 1,
-    name: 'Jimwell Gallano',
+    name: 'John Doe',
     address: 'Pacac, Guimba, Nueva Ecija',
     role: 'Cell Group Leader',
   },

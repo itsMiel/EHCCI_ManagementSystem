@@ -9,13 +9,12 @@ function UserProfile({ image, name, size = 'size-16', email, badges = [] }) {
           src={image || Profile_Avatar}
           alt={`${name}'s Profile`}
           className="h-full w-full scale-[1.2] object-cover object-center"
-        >
-        </img>
+        />
       </div>
 
       <div className="flex flex-col items-start">
-        <span className="text-slate-700 font-semibold text-md">{name}</span>
-        {email && <span className="text-sm text-slate-500">{email}</span>}
+        <span className="text-slate-700 font-medium text-base font-inter">{name}</span>
+        {email && <span className="text-sm text-slate-500 font-inter font-normal">{email}</span>}
         {badges.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             {badges.map((badge) => (

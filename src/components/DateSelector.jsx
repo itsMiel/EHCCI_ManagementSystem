@@ -17,7 +17,7 @@ function DateSelector({value, onChange, label = 'Sunday Service Date'}) {
       <button
         type="button"
         onClick={() => inputRef.current?.showPicker()}
-        className="flex w-full items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 text-left"
+        className="flex w-full items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-left"
       >
         <Icon name="calendar" className="text-xl text-icon-color" />
 

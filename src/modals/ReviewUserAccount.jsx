@@ -1,7 +1,11 @@
-import ModalHeader from '../ModalHeader'
-import { useReviewUserAccountScrollLock } from '../utils/ReviewUserAccountUtils'
-import UserProfile from '../UserProfile'
-import PersonalInformation from '../PersonalInformation'
+import ModalHeader from '../components/ModalHeader'
+import {
+  createReviewUserAccountHandlers,
+  useReviewUserAccountScrollLock,
+} from '../utils/administration/ReviewUserAccountUtils'
+import UserProfile from '../components/UserProfile'
+import PersonalInformation from '../components/PersonalInformation'
+import FormAction from '../components/FormAction'
 
 function ReviewUserAccount({ isOpen, onClose, account, onReject, onAccept }) {
   useReviewUserAccountScrollLock(isOpen)
@@ -9,15 +13,15 @@ function ReviewUserAccount({ isOpen, onClose, account, onReject, onAccept }) {
   if (!isOpen || !account) return null
 
   const isPending = account.status?.toLowerCase() === 'pending'
+  const { handleAccept, handleBackdropClick, handleReject } =
+    createReviewUserAccountHandlers(account, onClose, onReject, onAccept)
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Review User Account"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose()
-      }}
+      onClick={handleBackdropClick}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/40 px-1.5 pt-12 pb-5"
     >
       <div className="flex h-auto w-full max-w-lg flex-col gap-4 rounded-xl bg-white px-4 py-3 shadow-xl">
@@ -50,24 +54,14 @@ function ReviewUserAccount({ isOpen, onClose, account, onReject, onAccept }) {
           </div>
         </div>
         
-        {/*Button*/}
-        <div className="flex justify-end flex-row gap-2 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => onReject(account)}
-            className="rounded-lg bg-transparent border border-red-600 px-4 py-2 text-sm font-medium text-red-600 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
-          >
-            Reject
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onAccept(account)}
-            className="rounded-lg bg-bgButton px-4 py-2 text-sm font-medium text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
-          >
-            Accept
-          </button>
-        </div>
+        <form onSubmit={handleAccept}>
+          <FormAction
+            onCancel={handleReject}
+            CancelLabel="Reject"
+            cancelClassName="border-red-600 text-red-600 hover:bg-red-50"
+            SubmitLabel="Accept"
+          />
+        </form>
       </div>
     </div>
   )
