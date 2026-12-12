@@ -20,7 +20,7 @@ import {
   PAGINATION_PAGE_SIZE,
 } from '../utils/shared/PaginationUtils'
 
-import { Account } from '../data/members'
+import { accounts } from '../data/accountData'
 
 import { administration } from '../data/summaryCards'
 import SundayService_Banner from '../assets/SundayService_Banner.png'
@@ -31,7 +31,7 @@ function Administration() {
   const [page, setPage] = useState(1)
   const [activeModal, setActiveModal] = useState(null)
   const [selectedAccount, setSelectedAccount] = useState(null)
-  const [accounts, setAccounts] = useState(Account)
+  const [accountList, setAccountList] = useState(accounts)
 
   const {
     closeAccountModal,
@@ -41,19 +41,19 @@ function Administration() {
     handleAccept,
     handleSetInactive,
   } = createAdministrationPageHandlers(
-    setAccounts,
+    setAccountList,
     setActiveModal,
     setSelectedAccount
   )
 
   const filteredAccounts = filterAdministrationAccounts(
-    accounts,
+    accountList,
     search,
     selectedFilter
   )
   const { totalPages, currentPage, paginatedItems: paginatedAccounts } =
     getPaginationData(filteredAccounts, page)
-  const stats = getAdministrationStats(accounts)
+  const stats = getAdministrationStats(accountList)
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -74,7 +74,7 @@ function Administration() {
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard {...administration.total} value={String(accounts.length)} />
+            <TotalCard {...administration.total} value={String(accountList.length)} />
             <StatCard stats={stats} />
 
             <div className="mt-5 flex flex-col gap-3">

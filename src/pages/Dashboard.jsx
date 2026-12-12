@@ -1,5 +1,6 @@
 import { dashboard } from '../data/summaryCards'
 import OverallStats from '../components/OverallStats'
+import Calendar from '../components/Calendar'
 
 function Dashboard() {
   return (
@@ -19,6 +20,13 @@ function Dashboard() {
             />
           ))}
         </div>
+
+        <Calendar />
+
+        <div className="mt-5">
+
+        </div>
+        
       </div>
     </main>
   )

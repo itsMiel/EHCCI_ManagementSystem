@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Account } from '../../data/members'
+import { accounts } from '../../data/accountData'
 
 export const CELL_GROUP_LEADER_OPTIONS = [
   ...new Set(
-    Account.filter(
+    accounts.filter(
       (account) => account.role === 'Leader' && account.status === 'Active'
     ).map((account) => account.name)
   ),
