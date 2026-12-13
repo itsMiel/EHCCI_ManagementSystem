@@ -6,10 +6,14 @@ import PrayerGathering from './pages/PrayerGathering'
 import CellGroup from './pages/CellGroup'
 import Dashboard from './pages/Dashboard'
 import Administration from './pages/Administration'
+import Signin from './pages/Signin'
+import Signup from './pages/Signup'
 
 function App() {
   return (
     <Routes>
+      <Route path="/signin" element={<Signin />} />
+      <Route path="/signup" element={<Signup/>} />
       <Route element={<Layout />}>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />

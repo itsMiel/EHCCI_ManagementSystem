@@ -6,7 +6,7 @@ function CalendarLegend() {
       {Object.entries(EVENT_TYPES).map(([key, { label, dot }]) => (
         <li 
         key={key}
-        className="flex items-center gap-1.5 font-manrope font-base text-slate-600 text-xs"
+        className="flex items-center gap-1.5 font-manrope font-normal text-slate-600 text-xs"
         >
           <span className={`h-2 w-2 rounded-full ${dot}`} />
           {label}

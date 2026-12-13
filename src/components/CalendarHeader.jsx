@@ -11,7 +11,7 @@ function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
         </h2>
         <button
           onClick={onToday}
-          className="rounded-full bg-orange-100 px-2 py-1 text-xs font-inter font-base"
+          className="rounded-full bg-orange-100 px-2 py-1 text-xs font-inter font-normal"
         >
           Today
         </button>
@@ -26,7 +26,7 @@ function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
           <ChevronLeft className="text-slate-700" size={18}/>
         </button>
          
-          <span className="text-slate-600 font-manrope font-base text-xs">
+          <span className="text-slate-600 font-manrope font-normal text-xs">
             {getMonthLabel(year, month)}
           </span>
 

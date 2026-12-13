@@ -6,7 +6,7 @@ function Pagination({ currentPage, totalPages, totalItems, pageSize, onPageChang
 
   return (
     <div className="flex items-center justify-between py-2.5 px-4 bg-icon-bg/20 rounded-2xl">
-        <span className="text-slate-500 font-manrope font-base text-xs">
+        <span className="text-slate-500 font-manrope font-normal text-xs">
           Showing {start}-{end} of {totalItems}
         </span>
 

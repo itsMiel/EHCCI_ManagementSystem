@@ -12,7 +12,7 @@ function PageBanner({ image, imageAlt, title, description }) {
           <h1 className="text-xl font-bold text-slate-700 sm:text-3xl lg:text-4xl font-manrope">
             {title}
           </h1>
-          <p className="mt-1 max-w-xs text-xs font-base text-slate-500 font-inter">
+          <p className="mt-1 max-w-xs text-xs font-normal text-slate-500 font-inter">
             {description}
           </p>
         </div>
