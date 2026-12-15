@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import CellGroup_Banner from '../assets/CellGroup_Bannner.png'
+import CellGroup_Banner from '../assets/CellGroup_Banner.png'
 
 import PageBanner from '../components/PageBanner'
 import StatCard from '../components/StatCard'
@@ -56,10 +56,10 @@ function CellGroup() {
           image={CellGroup_Banner}
           imageAlt="Cell group members"
           title="Cell Group"
-          description="Grow in faith, strengthen your relationship with God, and connect through fellowship and prayer with your cell group."
+          description="A place where friendships grow, faith is strengthened, and lives are shared through meaningful fellowship."
         />
 
-        <div className="relative z-10 -mt-4 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
+        <div className="relative z-10 -mt-6 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
           <Searchbar
             value={search}
             onChange={(value) => {

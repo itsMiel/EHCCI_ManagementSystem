@@ -1,13 +1,17 @@
 
 import CategoryBadge from './CategoryBadge'
 
-function AttendeeSelectionList({ attendees, onSelect }) {
+function AttendeeSelectionList({ attendees, onSelect, hasSearch = false }) {
   return (
     <div className="-mt-1 mx-1.5 rounded-lg border border-border bg-cards-background p-2">
       {attendees.length === 0 ? (
-        <p className="py-4 text-center text-sm text-slate-500">
-          No attendees found.
-        </p>
+        <div className="flex items-center justify-center px-4 py-3 text-center">
+          <p className="font-inter text-sm text-slate-500">
+            {hasSearch
+              ? 'No matching attendees found.'
+              : 'Search for an existing attendee'}
+          </p>
+        </div>
       ) : (
         <div className="flex flex-col gap-2">
           {attendees.map((member) => (

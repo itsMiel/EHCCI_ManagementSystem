@@ -20,7 +20,7 @@ function SigninHeader({
       </div>
 
       <div className="flex flex-col font-manrope">
-        <h2 className="text-slate-700 font-bold text-xl">{title}</h2>
+        <h2 className="text-slate-700 font-normal text-2xl">{title}</h2>
         <p className="font-normal text-slate-500 text-sm">{subtitle}</p>
       </div>
     </div>

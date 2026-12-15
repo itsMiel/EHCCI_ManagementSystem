@@ -31,7 +31,7 @@ function SigninForm() {
         >
           Password
         </label>
-        <span className="font-manrope text-xs text-slate-500 font-normal">
+        <span className="font-manrope text-xs text-slate-500 font-medium">
           Must be at least 8 characters
         </span>
 

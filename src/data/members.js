@@ -35,10 +35,4 @@ export const cellGroups = [
 ]
 
 export const attendee = [
-  {
-    id: 1,
-    name: 'John Doe',
-    address: 'Pacac, Giumba, Nueva Ecija',
-    category: 'Youth'
-  }
 ]

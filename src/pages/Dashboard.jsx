@@ -1,6 +1,7 @@
 import { dashboard } from '../data/summaryCards'
 import OverallStats from '../components/OverallStats'
 import Calendar from '../components/Calendar'
+import UpcomingActivities from '../components/UpcomingActivities'
 
 function Dashboard() {
   return (
@@ -23,8 +24,8 @@ function Dashboard() {
 
         <Calendar />
 
-        <div className="mt-5">
-
+        <div className="mt-6">
+          <UpcomingActivities/>
         </div>
         
       </div>

@@ -28,7 +28,7 @@ function Sidebar({ open, onClose }) {
           </img>
 
           <div className="flex flex-col gap-1">
-            <h2 className="font-bold font-manrope text-xl text-slate-700 leading-none">
+            <h2 className="font-black font-manrope text-xl text-slate-700 leading-none">
               EHCCI
             </h2>
             <span className="font-medium font-manrope text-xs text-slate-600 leading-none">

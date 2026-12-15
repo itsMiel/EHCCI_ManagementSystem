@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Searchbar from '../components/Searchbar'
 import ModalHeader from '../components/ModalHeader'
-import { attendee } from '../data/members'
+import { members } from '../data/members'
 import AttendeeSelectionList from '../components/AttendeeSelectionList'
 import AttendeeForm from '../components/AttendeeForm'
 import {
@@ -11,7 +11,9 @@ import {
 
 function AddAttendee({ isOpen, onClose, onSubmit}) { 
   const [search, setSearch] = useState('')
-  const filteredAttendees = filterAttendees(attendee, search)
+  const filteredAttendees = search.trim()
+    ? filterAttendees(members, search)
+    : []
   useAddAttendeeScrollLock(isOpen)
 
   if (!isOpen) return null
@@ -36,11 +38,12 @@ function AddAttendee({ isOpen, onClose, onSubmit}) {
 
         <AttendeeSelectionList
           attendees={filteredAttendees}
+          hasSearch={Boolean(search.trim())}
         />
 
         <div className="-mt-2 mx-1.5 flex items-center px-1">
           <p className="text-xs text-slate-400">
-            Select a person to outfill the form or continue below to add attendee.
+            Select a person to fill the form or continue below to add an attendee.
           </p>
         </div>
 

@@ -1,5 +1,4 @@
 import FormInput from './FormInput'
-import SigninAction from './SigninAction'
 import { useState } from 'react'
 import { Lock, Mail, Phone, MapPin, Eye, EyeOff } from 'lucide-react'
 
@@ -102,7 +101,7 @@ function SignupForm() {
         >
           Password
         </label>
-        <span className="font-manrope text-xs text-slate-500 font-normal">
+        <span className="font-manrope text-xs text-slate-500 font-medium">
           Must be at least 8 characters
         </span>
 
@@ -167,8 +166,6 @@ function SignupForm() {
           {error}
         </p>
       )}
-
-      <SigninAction>Sign up</SigninAction>
     </form>
   )
 }

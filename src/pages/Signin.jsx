@@ -4,7 +4,7 @@ import SigninAction from '../components/SigninAction'
 
 function Signin() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-1.5">
+    <main className="flex min-h-dvh bg-cream items-center justify-center px-1.5">
       <div className="w-full max-w-sm py-5 px-3 rounded-2xl bg-cards-background shadow-lg">
         <SigninHeader />
 
@@ -16,7 +16,7 @@ function Signin() {
           <SigninAction type="submit"/>
         </div>
 
-        <p className="mt-1 text-center font-manrope text-xs  text-slate-600">
+        <p className="mt-3 text-center font-manrope text-xs  text-slate-600">
           Don't have an account?{' '}
           <a href="/signup" className="font-normal font-manrope text-blue-600 hover:underline">
             Sign up

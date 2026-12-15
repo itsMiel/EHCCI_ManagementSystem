@@ -23,7 +23,7 @@ import {
 import { accounts } from '../data/accountData'
 
 import { administration } from '../data/summaryCards'
-import SundayService_Banner from '../assets/SundayService_Banner.png'
+import Administration_Banner from '../assets/Administration_Banner.png'
 
 function Administration() {
   const [search, setSearch] = useState('')
@@ -59,13 +59,13 @@ function Administration() {
     <main className="min-h-dvh w-full bg-cream">
       <div className="pt-5 sm:px-4 lg:px-8">
         <PageBanner
-          image={SundayService_Banner}
+          image={Administration_Banner}
           imageAlt="Administration Banner"
           title="Administration"
           description="Manage user accounts and review pending requests."
         />
 
-        <div className="relative z-10 -mt-4 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
+        <div className="relative z-10 -mt-6 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
           <Searchbar
             value={search}
             onChange={(value) => {

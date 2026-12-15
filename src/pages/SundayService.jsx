@@ -67,7 +67,7 @@ function SundayService() {
           title="Sunday Service"
           description="Track attendance, stay connected, and grow together in faith every Sunday."
         />
-        <div className="relative z-10 -mt-5 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
+        <div className="relative z-10 -mt-6 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
           <Searchbar
             value={search}
             onChange={(value) => {

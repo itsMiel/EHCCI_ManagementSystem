@@ -58,7 +58,7 @@ function PrayerGathering() {
           description="Come together in Prayer, strengthen your Faith, and find Peace in God's presence."
         />
 
-        <div className="relative z-10 -mt-4 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
+        <div className="relative z-0 -mt-6 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
           <Searchbar
             value={search}
             onChange={(value) => {
