@@ -5,18 +5,21 @@ import { sections } from '../data/sidebarData'
 function Sidebar({ open, onClose }) {
   return (
     <>
-      {open && (
-        <button
-          type="button"
-          aria-label="Close navigation menu"
-          className="fixed inset-x-0 bottom-0 top-0 z-40 bg-black/40 md:hidden"
-          onClick={onClose}
-        />
-      )}
+      <button
+        type="button"
+        aria-label="Close navigation menu"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
+        disabled={!open}
+        className={`fixed inset-x-0 bottom-0 top-0 z-40 bg-black/40 transition-opacity duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={onClose}
+      />
 
       <aside
         id="site-sidebar"
-        className={`fixed bottom-0 left-0 top-0 z-50 w-64 bg-sidebar-background p-2 shadow-sm transition-transform duration-300 ${
+        className={`fixed bottom-0 left-0 top-0 z-50 w-3/4 bg-sidebar-background p-2 shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
           open ? 'translate-x-0' : '-translate-x-full'
         } md:translate-x-0`}
       >
@@ -52,7 +55,7 @@ function Sidebar({ open, onClose }) {
                   onClick={onClose}
 
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
+                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton ${
                       isActive
                       ? 'bg-bgButton/70 text-white'
                       : 'text-gray-700 hover:bg-bgButton/10'

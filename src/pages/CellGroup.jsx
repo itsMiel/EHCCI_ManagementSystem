@@ -22,7 +22,7 @@ import {
   PAGINATION_PAGE_SIZE,
 } from '../utils/shared/PaginationUtils'
 
-import { cellGroups } from '../data/members'
+import { cellGroups } from '../data/cellgroupData'
 import { cellGroup } from '../data/summaryCards'
 
 function CellGroup() {
@@ -31,6 +31,7 @@ function CellGroup() {
   const [page, setPage] = useState(1)
   const [activeAddModal, setActiveAddModal] = useState(null)
   const [groups, setGroups] = useState(cellGroups)
+  const [selectedGroup, setSelectedGroup] = useState(null)
   const {
     handleAddCellGroup,
     handleOpenAddCellGroup,
@@ -68,7 +69,7 @@ function CellGroup() {
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard {...cellGroup.total} />
+            <TotalCard {...cellGroup.total} value={String(groups.length)} />
             <StatCard stats={cellGroup.stats} />
 
             <div className=" mt-5 flex flex-col gap-3">
@@ -91,7 +92,10 @@ function CellGroup() {
                   <CellGroupCards
                     key={group.id}
                     {...group}
-                    onViewAll={handleOpenViewCellGroup}
+                    onViewAll={() => {
+                      setSelectedGroup(group)
+                      handleOpenViewCellGroup()
+                    }}
                   />
                 ))}
               </div>
@@ -118,7 +122,10 @@ function CellGroup() {
         onClick={handleOpenAddCellGroup}
       />
       {activeAddModal === 'view' && (
-        <ViewCellGroup onClose={handleCloseCellGroupModal} />
+        <ViewCellGroup
+          group={selectedGroup}
+          onClose={handleCloseCellGroupModal}
+        />
       )}
       {activeAddModal === 'add-cell-group' && (
         <AddCellGroup

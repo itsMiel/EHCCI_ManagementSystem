@@ -1,8 +1,9 @@
 import { dashboard } from '../data/summaryCards'
 import OverallStats from '../components/OverallStats'
 import Calendar from '../components/Calendar'
+import AttendanceOverview from '../components/AttendanceOverview'
 import UpcomingActivities from '../components/UpcomingActivities'
-
+import CellgroupOverview from '../components/CellgroupOverview'
 function Dashboard() {
   return (
     <main className="min-h-dvh w-full bg-cream px-3 pt-16">
@@ -22,11 +23,14 @@ function Dashboard() {
           ))}
         </div>
 
-        <Calendar />
+        <AttendanceOverview />
+        <CellgroupOverview />
 
         <div className="mt-6">
           <UpcomingActivities/>
         </div>
+
+        <Calendar />
         
       </div>
     </main>

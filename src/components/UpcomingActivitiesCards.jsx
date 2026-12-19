@@ -16,8 +16,8 @@ function UpcomingActivitiesCards({ title, date, time, location, status, tone }) 
       </div>
 
       <div className="min-w-0 flex-1">
-        <h3 className="text-base font-semibold text-stone-900">{title}</h3>
-        <p className="text-sm text-stone-600">
+        <h3 className="text-base font-semibold leading-snug tracking-tight text-stone-900">{title}</h3>
+        <p className="text-sm leading-relaxed text-stone-600">
           {date} · {time} · {location}
         </p>
       </div>

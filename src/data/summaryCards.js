@@ -108,6 +108,5 @@ export const administration = {
 export const dashboard = [
   { id: 'sunday',         title: 'Sunday Service',      Icon: sidebarIcons.sundayService,      latestDate: 'Nov 20, 2026',     ...sundayService },
   { id: 'prayer',         title: 'Prayer Gathering',    Icon: sidebarIcons.prayerGathering,    latestDate: 'Nov 20, 2026',     ...prayerGathering},
-  { id: 'cell' ,          title: 'Cell Group',          Icon: sidebarIcons.cellGroup,           latestDate: 'Nov 20, 2026',     ...cellGroup},
   { id: 'administration', title: 'Administration',      Icon: sidebarIcons.administration,     latestDate: 'Nov 20, 2026',     ...administration},
 ]

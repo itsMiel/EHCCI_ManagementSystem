@@ -8,7 +8,7 @@ function FormInput({ icon: Icon, className = '', ...props }) {
         />
       )}
       <input
-        className={`w-full rounded-xl border border-border bg-white px-3 py-2.5 font-inter text-sm outline-none focus:border-bgButton ${
+        className={`w-full rounded-xl border border-border bg-white px-3 py-2.5 font-inter text-sm text-slate-700 outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-400 focus:border-bgButton focus-visible:ring-2 focus-visible:ring-bgButton/20 ${
           Icon ? 'pl-10' : ''
         } ${className}`}
         {...props}

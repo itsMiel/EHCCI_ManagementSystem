@@ -7,15 +7,22 @@ import {
   createViewCellGroupHandlers,
   getDisplayedCellGroupMembers,
 } from '../utils/cell-group/ViewCellGroupUtils'
-import {
-  members as cellGroupMembers,
-  scheduleMeeting,
-} from '../data/cellgroupData'
 
 import CellGroupTable from '../components/CellGroupTable'
 
-function ViewCellGroup({ onClose, members = cellGroupMembers }) {
+function ViewCellGroup({ onClose, group }) {
+  const {
+    groupName,
+    name,
+    role,
+    status,
+    description,
+    meeting,
+    members = [],
+  } = group
+  
   const [showAllMembers, setShowAllMembers] = useState(false)
+  const groupLetter = groupName.match(/([A-E])$/i)?.[1]?.toUpperCase() ?? 'A'
   const displayedMembers = getDisplayedCellGroupMembers(
     members,
     showAllMembers
@@ -37,25 +44,28 @@ function ViewCellGroup({ onClose, members = cellGroupMembers }) {
           onClose={onClose}
         />
 
-          <div className="flex flex-col gap-3 rounded-xl bg-cards-background p-3 shadow-sm">
+          <div className="flex flex-col gap-3 rounded-xl bg-slate-100 p-3 shadow-xs">
             <UserProfile
-              name="John Doe"
+              name={name}
               size="size-16"
-              email="email@example.com"
-              badges={['Cell Group Leader', 'Active']}
+              badges={[role, status].filter(Boolean)}
             />
           </div>
 
           <div className="flex w-full flex-row items-center gap-2 rounded-xl bg-icon-bg/20 p-3">
-            <div className="h-10 w-10 rounded-lg bg-icon-color/70" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-icon-color/70 font-manrope text-lg font-bold text-white">
+              {groupLetter}
+            </div>
 
             <div className="flex flex-col">
-              <h2 className="text-md font-semibold text-slate-700">Cell Group A</h2>
-              <span className="text-xs font-normal font-inter text-slate-400">Growing together in christ</span>
+              <h2 className="text-md font-semibold text-slate-700">Cell Group</h2>
+              <span className="text-xs font-normal font-inter text-slate-400">
+                {description}
+              </span>
             </div>
           </div>
 
-          <MeetingDetails meeting={scheduleMeeting} />
+          <MeetingDetails meeting={meeting} />
 
         <section
           aria-labelledby="cell-group-members-heading"

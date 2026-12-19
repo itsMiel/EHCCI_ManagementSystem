@@ -6,7 +6,7 @@ function FilterTab ({options, selected, onSelect}) {
           type="button"
           key={option}
           onClick={() => onSelect(option)}
-          className={`rounded-full flex items-center justify-center px-3 py-1 text-xs font-medium transition-all duration-300 ease-in-out shadow-xs cursor-pointer ${
+          className={`flex cursor-pointer items-center justify-center rounded-full px-3 py-1 text-xs font-medium shadow-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton ${
             selected === option
               ? 'bg-bgButton text-white'
               : 'bg-slate-200 text-slate-700 hover:bg-slate-300'

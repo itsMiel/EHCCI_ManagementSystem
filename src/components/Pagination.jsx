@@ -15,7 +15,7 @@ function Pagination({ currentPage, totalPages, totalItems, pageSize, onPageChang
           onClick={() => onPageChange(-1)}
           disabled={currentPage === 1}
           aria-label="Previous page"
-          className="rounded-xl p-2 shadow-sm bg-white  hover:bg-slate-200 disabled:opacity-40 disabled:hover:bg-transparent"
+          className="rounded-xl bg-white p-2 shadow-sm transition-colors duration-200 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
         >
           <ChevronLeft className="text-slate-700" size={16} />
         </button>
@@ -28,7 +28,7 @@ function Pagination({ currentPage, totalPages, totalItems, pageSize, onPageChang
           onClick={() => onPageChange(1)}
           disabled={currentPage === totalPages}
           aria-label="Next page"
-          className="rounded-xl p-2 shadow-sm bg-white hover:bg-slate-200 disabled:opacity-40 disabled:hover:bg-transparent"
+          className="rounded-xl bg-white p-2 shadow-sm transition-colors duration-200 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
         >
           <ChevronRight className="text-slate-700" size={16} />
         </button>

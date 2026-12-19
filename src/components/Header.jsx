@@ -1,9 +1,16 @@
 import Icon from './Icon'
 import Profile_Avatar from '../assets/Profile_Avatar.png'
+import useIsScrolled from '../utils/shared/useIsScrolled'
 
 function Header({ onMenuClick, sidebarOpen }) {
+  const isScrolled = useIsScrolled()
+
   return (
-    <header className="fixed inset-x-0 top-0 z-30 flex h-16 w-full items-center border-b border-border bg-header-background px-2">
+    <header
+      className={`fixed inset-x-0 top-0 z-30 flex h-15 w-full items-center bg-header-background px-2 transition-shadow duration-300 ${
+        isScrolled ? 'shadow-sm' : ''
+      }`}
+    >
       <div className="flex w-full items-center justify-between">
         <button
           type="button"
@@ -11,7 +18,7 @@ function Header({ onMenuClick, sidebarOpen }) {
           aria-controls="site-sidebar"
           aria-expanded={sidebarOpen}
           onClick={onMenuClick}
-          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-700 transition hover:bg-slate-100"
+          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
         >
           <Icon name="bars" aria-hidden="true" className="text-2xl" />
         </button>
@@ -21,7 +28,7 @@ function Header({ onMenuClick, sidebarOpen }) {
           <button
             type="button"
             aria-label="Notifications"
-            className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100"
+            className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
           >
             <Icon name="bell" aria-hidden="true" className="text-xl" />
             <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-red-500 ring-2 ring-white" />
@@ -33,7 +40,7 @@ function Header({ onMenuClick, sidebarOpen }) {
           {/* User Profile */}
           <button
             type="button"
-            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg px-1 transition hover:bg-slate-100"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg px-1 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
           >
             <span className="size-8 shrink-0 overflow-hidden rounded-full">
               <img

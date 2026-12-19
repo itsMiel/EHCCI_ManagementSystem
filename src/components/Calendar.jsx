@@ -1,6 +1,6 @@
 import { useState } from "react";
 import CalendarHeader from "./CalendarHeader";
-import CalendarLegend from "./CalendarLegend";
+import Legend from "./Legend";
 import CalendarGrid from "./CalendarGrid";
 import { EVENTS } from "../data/CalendarData";
 import { toDateKey } from "../utils/calendar/CalendarUtils";
@@ -50,7 +50,7 @@ export default function Calendar() {
         onNext={goNext}
         onToday={goToday}
       />
-      <CalendarLegend />
+      <Legend />
       <CalendarGrid
         year={year}
         month={month}

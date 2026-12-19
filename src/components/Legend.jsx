@@ -1,6 +1,6 @@
 import { EVENT_TYPES } from '../data/CalendarData'
 
-function CalendarLegend() {
+function Legend() {
   return (
     <ul className="mt-4 flex items-center flex-row gap-3">
       {Object.entries(EVENT_TYPES).map(([key, { label, dot }]) => (
@@ -16,4 +16,4 @@ function CalendarLegend() {
   )
 }
 
-export default CalendarLegend
+export default Legend

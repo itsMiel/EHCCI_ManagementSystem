@@ -15,7 +15,7 @@ function AttendeeForm({ onSubmit, onCancel }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
-      <h2 className="text-sm -mb-1 font-semibold text-slate-700 font-manrope">Personal Information</h2>
+      <h2 className="text-base -mb-1 font-semibold text-slate-800 font-manrope">Personal Information</h2>
       <div className="mx-1.5 flex flex-col gap-1">
         <FormField id="name" label="Full Name" required>
           <FormInput
@@ -31,7 +31,7 @@ function AttendeeForm({ onSubmit, onCancel }) {
       </div>
 
       <div className="mx-1.5 flex flex-col gap-1">
-        <FormField id="contact" label="Contact Number / Optional" required>
+        <FormField id="contact" label="Contact Number (Optional)" required>
           <FormInput
             id="contact"
             type="tel"

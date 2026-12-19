@@ -17,7 +17,7 @@ function AttendeeType({ value, onChange }) {
 
   return (
     <fieldset className="w-full">
-      <legend className="mb-2 text-sm font-semibold text-slate-700 font-manrope">
+      <legend className="mb-2 text-base font-semibold text-slate-800 font-manrope">
         Attendee Type
       </legend>
 

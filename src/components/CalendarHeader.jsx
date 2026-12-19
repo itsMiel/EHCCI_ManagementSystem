@@ -6,12 +6,12 @@ function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
     <div className="flex items-center justify-between">
 
       <div className="flex items-center gap-2">
-        <h2 className="text-slate-600 font-manrope font-semibold text-base">
+        <h2 className="text-slate-900 font-manrope font-semibold text-base">
           Calendar
         </h2>
         <button
           onClick={onToday}
-          className="rounded-full bg-orange-100 px-2 py-1 text-xs font-inter font-normal"
+          className="rounded-full bg-orange-100 px-2 py-1 text-xs font-normal transition-colors duration-200 hover:bg-orange-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton font-inter"
         >
           Today
         </button>
@@ -21,7 +21,7 @@ function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
         <button 
           onClick={onPrev}
           aria-label="Previous Month"
-          className="border border-border rounded-full bg-transparent p-1"
+          className="rounded-full border border-border bg-transparent p-1 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
         >
           <ChevronLeft className="text-slate-700" size={18}/>
         </button>
@@ -33,7 +33,7 @@ function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
         <button 
           onClick={onNext}
           aria-label="Next Month"
-          className="border border-border rounded-full bg-transparent p-1"
+          className="rounded-full border border-border bg-transparent p-1 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
         >
           <ChevronRight className="text-slate-700" size={18}/>
         </button>

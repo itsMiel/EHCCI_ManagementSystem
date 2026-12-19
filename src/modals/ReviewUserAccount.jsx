@@ -32,7 +32,7 @@ function ReviewUserAccount({ isOpen, onClose, account, onReject, onAccept }) {
         />
 
         <div className="flex flex-col gap-1.5">
-          <div className="rounded-lg bg-cards-background shadow-sm p-3">
+          <div className="rounded-lg bg-slate-100 shadow-xs p-3">
             <UserProfile
               name={account.name}
               email={account.email}

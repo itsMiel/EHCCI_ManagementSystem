@@ -29,7 +29,7 @@ function AddAttendee({ isOpen, onClose, onSubmit}) {
         />
 
         <div className="flex flex-col items-start gap-2">
-          <h2 className="text-sm font-semibold text-slate-700 font-manrope">Search Existing Attendee</h2>
+          <h2 className="text-base font-semibold text-slate-800 font-manrope">Search Existing Attendee</h2>
           
           <div className="w-full p-1.5">
             <Searchbar value={search} onChange={setSearch} showFilter={false} />
@@ -42,7 +42,7 @@ function AddAttendee({ isOpen, onClose, onSubmit}) {
         />
 
         <div className="-mt-2 mx-1.5 flex items-center px-1">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500 font-inter font-base">
             Select a person to fill the form or continue below to add an attendee.
           </p>
         </div>
