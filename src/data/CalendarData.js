@@ -4,6 +4,8 @@ export const EVENT_TYPES = {
   cell: { label: "Cell Group", dot: "bg-[#2F8F5B]" },
 };
 
+
+
 export const EVENTS = [
   { date: "2026-11-01", type: "sunday" },
   { date: "2026-11-04", type: "prayer" },

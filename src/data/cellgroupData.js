@@ -10,6 +10,36 @@ function createMeeting(location) {
   return { ...scheduleMeeting, location }
 }
 
+export const CELLGROUP_TYPES = {
+  attendee: { label: 'Attendees', dot: 'bg-orange-400' },
+  members: { label: 'Members', dot: 'bg-orange-200' },
+};
+
+//MONTHLY
+export const MEMBERS = 7
+export const GROUP = ['A', 'B', 'C', 'D', 'E']
+export const WEEKS = ['Wk 1 · Dec 5', 'Wk 2 · Dec 12', 'Wk 3 · Dec 19', 'Wk 4 · Dec 26']
+
+export const PRESENT = {
+  A: [7, 6, 7, 5],
+  B: [6, 5, 7, 6],
+  C: [7, 7, 6, 7],
+  D: [4, 5, 3, 6],
+  E: [5, 6, 6, 4],
+}
+
+//YEARLY
+export const GROUPS = ['A', 'B', 'C', 'D', 'E']
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export const RATE = {
+  A: [86, 90, 81, 95, 88, 92, 79, 85, 90, 93, 87, 91],
+  B: [78, 82, 85, 80, 76, 84, 88, 83, 79, 86, 90, 84],
+  C: [92, 88, 94, 90, 96, 91, 89, 93, 95, 90, 92, 97],
+  D: [60, 65, 58, 70, 66, 62, 68, 72, 64, 69, 71, 67],
+  E: [74, 70, 78, 72, 80, 76, 71, 75, 79, 73, 77, 82],
+}
+
 export const groupA = {
   id: 1,
   groupName: "Cell Group A",

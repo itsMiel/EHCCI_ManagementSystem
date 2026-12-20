@@ -1,9 +1,17 @@
 import { EVENT_TYPES } from '../data/CalendarData'
+import { CELLGROUP_TYPES } from '../data/cellgroupData' 
 
-function Legend() {
+const LEGENDS = {
+  event: EVENT_TYPES,
+  cellgroup: CELLGROUP_TYPES,
+}
+
+function Legend({ type = 'event', className='mt-4' }) {
+  const items = LEGENDS[type]
+
   return (
     <ul className="mt-4 flex items-center flex-row gap-3">
-      {Object.entries(EVENT_TYPES).map(([key, { label, dot }]) => (
+      {Object.entries(items).map(([key, { label, dot }]) => (
         <li 
         key={key}
         className="flex items-center gap-1.5 font-manrope font-normal text-slate-600 text-xs"

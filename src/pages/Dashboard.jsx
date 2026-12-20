@@ -6,7 +6,7 @@ import UpcomingActivities from '../components/UpcomingActivities'
 import CellgroupOverview from '../components/CellgroupOverview'
 function Dashboard() {
   return (
-    <main className="min-h-dvh w-full bg-cream px-3 pt-16">
+    <main className="min-h-dvh w-full bg-cream px-2 pt-12">
       <div className="mt-6 pb-8">
         <h2 className="mb-2 text-lg font-semibold text-slate-700 font-manrope">
           Overall Statistics
