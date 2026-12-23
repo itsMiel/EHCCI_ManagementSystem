@@ -26,7 +26,7 @@ function Layout() {
 
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <div className="md:ml-64">
+      <div className="min-h-dvh bg-cream md:ml-64">
         <Outlet />
       </div>
     </>

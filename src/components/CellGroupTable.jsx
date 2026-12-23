@@ -2,7 +2,7 @@ import Profile_Avatar from "../assets/Profile_Avatar.png";
 
 function CellGroupTable({ image, name, address }) {
   return (
-    <div className="w-full border-b border-border bg-cards-background px-3 py-2 last:border-b-0">
+    <div className="w-full border-b border-border bg-cards-background bg-white px-3 py-2 last:border-b-0">
       <div className="flex flex-row gap-3">
         <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-border bg-slate-100">
           <img

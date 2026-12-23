@@ -1,22 +1,24 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import CellGroup_Banner from "../assets/CellGroup_Banner.png";
 
 import PageBanner from "../components/PageBanner";
-import StatCard from "../components/StatCard";
-import TotalCard from "../components/TotalCard";
+import ServiceCard from "../components/ServiceCard";
 import Searchbar from "../components/Searchbar";
 import FilterTab from "../components/FilterTab";
 import CellGroupCards from "../components/CellGroupCards";
 import Pagination from "../components/Pagination";
 import FloatingButton from "../components/FloatingButton";
 import AddCellGroup from "../modals/AddCellGroup";
-import ViewCellGroup from "../modals/ViewCellGroup";
+
 import {
   filterCellGroupMembers,
   CELL_GROUP_FILTER_OPTIONS,
 } from "../utils/cell-group/ViewCellGroupUtils";
+
 import { createCellGroupHandlers } from "../utils/cell-group/CellGroupUtils";
+
 import {
   getPaginationData,
   PAGINATION_PAGE_SIZE,
@@ -26,16 +28,17 @@ import { cellGroups } from "../data/cellgroupData";
 import { cellGroup } from "../data/summaryCards";
 
 function CellGroup() {
+  const navigate = useNavigate();
+
   const [search, setSearch] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [page, setPage] = useState(1);
   const [activeAddModal, setActiveAddModal] = useState(null);
   const [groups, setGroups] = useState(cellGroups);
-  const [selectedGroup, setSelectedGroup] = useState(null);
+
   const {
     handleAddCellGroup,
     handleOpenAddCellGroup,
-    handleOpenViewCellGroup,
     handleCloseCellGroupModal,
   } = createCellGroupHandlers(setGroups, setActiveAddModal);
 
@@ -44,6 +47,7 @@ function CellGroup() {
     search,
     selectedFilter,
   );
+
   const {
     totalPages,
     currentPage,
@@ -68,11 +72,16 @@ function CellGroup() {
               setPage(1);
             }}
           />
-          <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard {...cellGroup.total} value={String(groups.length)} />
-            <StatCard stats={cellGroup.stats} />
 
-            <div className=" mt-5 flex flex-col gap-3">
+          <div className="mt-4 flex flex-1 flex-col gap-1.5">
+            <ServiceCard
+              subtitle="Cell Group Summary"
+              label="Groups"
+              value={String(groups.length)}
+              stats={cellGroup.stats}
+            />
+
+            <div className="mt-5 flex flex-col gap-3">
               <FilterTab
                 options={CELL_GROUP_FILTER_OPTIONS}
                 selected={selectedFilter}
@@ -87,14 +96,17 @@ function CellGroup() {
               <h2 className="mb-2 text-base font-medium text-slate-700">
                 Cell Group List
               </h2>
+
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {paginatedCellGroups.map((group) => (
                   <CellGroupCards
                     key={group.id}
                     {...group}
                     onViewAll={() => {
-                      setSelectedGroup(group);
-                      handleOpenViewCellGroup();
+                      window.scrollTo(0, 0);
+                      navigate(`/cell-group/${group.id}`, {
+                        state: { group },
+                      });
                     }}
                   />
                 ))}
@@ -117,16 +129,12 @@ function CellGroup() {
           </div>
         </div>
       </div>
+
       <FloatingButton
         isOpen={activeAddModal === "add-cell-group"}
         onClick={handleOpenAddCellGroup}
       />
-      {activeAddModal === "view" && (
-        <ViewCellGroup
-          group={selectedGroup}
-          onClose={handleCloseCellGroupModal}
-        />
-      )}
+
       {activeAddModal === "add-cell-group" && (
         <AddCellGroup
           onClose={handleCloseCellGroupModal}

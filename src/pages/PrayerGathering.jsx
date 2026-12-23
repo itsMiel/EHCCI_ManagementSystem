@@ -3,11 +3,9 @@ import { useState } from "react";
 import PageBanner from "../components/PageBanner";
 import AttendanceList from "../components/AttendanceList";
 import Pagination from "../components/Pagination";
-import DateSelector from "../components/DateSelector";
 import FilterTab from "../components/FilterTab";
 import Searchbar from "../components/Searchbar";
-import StatCard from "../components/StatCard";
-import TotalCard from "../components/TotalCard";
+import ServiceCard from "../components/ServiceCard";
 import FloatingButton from "../components/FloatingButton";
 import FloatingButtonMenu from "../components/FloatingButtonMenu";
 import AddAttendee from "../modals/AddAttendee";
@@ -28,11 +26,12 @@ import { prayerGathering } from "../data/summaryCards";
 
 function PrayerGathering() {
   const [search, setSearch] = useState("");
-  const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"));
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [page, setPage] = useState(1);
   const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
   const [activeAddModal, setActiveAddModal] = useState(null);
+  const [recordDate, setRecordDate] = useState("");
+
   const {
     handleCloseAddMenu,
     handleSelectAddModal,
@@ -45,11 +44,20 @@ function PrayerGathering() {
     search,
     selectedFilter,
   );
+
   const {
     totalPages,
     currentPage,
     paginatedItems: paginatedMembers,
   } = getPaginationData(filteredMembers, page);
+
+  const dateLabel = recordDate
+    ? new Date(`${recordDate}T00:00`).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "Dec 21, 2026 • 9:30 AM";
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -69,15 +77,17 @@ function PrayerGathering() {
               setPage(1);
             }}
           />
+
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard {...prayerGathering.total} />
-            <StatCard stats={prayerGathering.stats} />
+            <ServiceCard
+              subtitle="Latest Service Total"
+              label="Attendees"
+              value={prayerGathering.total.value}
+              stats={prayerGathering.stats}
+              dateLabel={dateLabel}
+            />
 
-            <div className="mt-1.5">
-              <DateSelector value={date} onChange={setDate} />
-            </div>
-
-            <div className=" mt-5 flex flex-col gap-3">
+            <div className="mt-5 flex flex-col gap-3">
               <FilterTab
                 options={PRAYER_GATHERING_FILTER_OPTIONS}
                 selected={selectedFilter}
@@ -88,7 +98,10 @@ function PrayerGathering() {
               />
             </div>
 
-            <AttendanceList rows={paginatedMembers} />
+            <AttendanceList
+              rows={paginatedMembers}
+              onStartRecord={setRecordDate}
+            />
           </div>
 
           <div className="mt-auto pt-3">
@@ -106,6 +119,7 @@ function PrayerGathering() {
           </div>
         </div>
       </div>
+
       <FloatingButtonMenu
         isOpen={isAddMenuOpen}
         options={PRAYER_GATHERING_ADD_OPTIONS}

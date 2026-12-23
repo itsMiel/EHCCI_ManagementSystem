@@ -1,3 +1,4 @@
+
 import { createMeeting } from '../utils/cell-group/CellGroupUtils'
 
 export const scheduleMeeting = {
@@ -5,10 +6,10 @@ export const scheduleMeeting = {
   meetingDate: "2026-12-12",
   meetingTime: "3:00pm - 5:00pm",
   frequency: "Weekly",
-  location: "Pacac, Guimba,  Nueva Ecija"
+  location: "Pacac, Guimba, Nueva Ecija"
 }
 
-//MONTHLY
+// MONTHLY
 export const MEMBERS = 7
 export const GROUP = ['A', 'B', 'C', 'D', 'E']
 export const WEEKS = ['Wk 1 · Dec 5', 'Wk 2 · Dec 12', 'Wk 3 · Dec 19', 'Wk 4 · Dec 26']
@@ -21,7 +22,7 @@ export const PRESENT = {
   E: [5, 6, 6, 4],
 }
 
-//YEARLY
+// YEARLY
 export const GROUPS = ['A', 'B', 'C', 'D', 'E']
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -33,10 +34,13 @@ export const RATE = {
   E: [74, 70, 78, 72, 80, 76, 71, 75, 79, 73, 77, 82],
 }
 
+// CELL GROUPS
+
 export const groupA = {
   id: 1,
   groupName: "Cell Group A",
   name: "John Doe",
+  email: "john.doe@example.com",
   address: "Pacac, Guimba, Nueva Ecija",
   role: "Cell Group Leader",
   status: "Active",
@@ -58,6 +62,7 @@ export const groupB = {
   id: 2,
   groupName: "Cell Group B",
   name: "Carlo Garcia",
+  email: "carlo.garcia@example.com",
   address: "San Roque, Guimba, Nueva Ecija",
   role: "Cell Group Leader",
   status: "Active",
@@ -79,6 +84,7 @@ export const groupC = {
   id: 3,
   groupName: "Cell Group C",
   name: "Paolo Mendoza",
+  email: "paolo.mendoza@example.com",
   address: "Pacac, Guimba, Nueva Ecija",
   role: "Cell Group Leader",
   status: "Active",
@@ -100,6 +106,7 @@ export const groupD = {
   id: 4,
   groupName: "Cell Group D",
   name: "Nina Flores",
+  email: "nina.flores@example.com",
   address: "Narvacan 1, Guimba, Nueva Ecija",
   role: "Cell Group Leader",
   status: "Active",
@@ -121,6 +128,7 @@ export const groupE = {
   id: 5,
   groupName: "Cell Group E",
   name: "Rafael Mercado",
+  email: "rafael.mercado@example.com",
   address: "Guimba, Nueva Ecija",
   role: "Cell Group Leader",
   status: "Active",
@@ -155,3 +163,5 @@ export const cellGroupOverviewStats = [
     value: String(cellGroups.length),
   },
 ]
+
+

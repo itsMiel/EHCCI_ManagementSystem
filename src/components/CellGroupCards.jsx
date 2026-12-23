@@ -62,7 +62,7 @@ function CellGroupCards({
           <button
             type="button"
             onClick={onViewAll}
-            className="font-inter rounded-md bg-bgButton px-3 py-2 text-xs font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton cursor-pointer"
+            className="font-inter rounded-md bg-transparent border border-border px-3 py-2 text-xs font-medium text-slate-800 cursor-pointer"
           >
             View All
           </button>

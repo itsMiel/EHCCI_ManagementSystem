@@ -1,8 +1,7 @@
 import { useState } from "react";
 
 import PageBanner from "../components/PageBanner";
-import TotalCard from "../components/TotalCard";
-import StatCard from "../components/StatCard";
+import ServiceCard from "../components/ServiceCard";
 import Searchbar from "../components/Searchbar";
 import FilterTab from "../components/FilterTab";
 import ReviewUserAccount from "../modals/ReviewUserAccount";
@@ -22,7 +21,6 @@ import {
 
 import { accounts } from "../data/accountData";
 
-import { administration } from "../data/summaryCards";
 import Administration_Banner from "../assets/Administration_Banner.png";
 
 function Administration() {
@@ -77,11 +75,12 @@ function Administration() {
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard
-              {...administration.total}
+            <ServiceCard
+              subtitle="Account Summary"
+              label="Accounts"
               value={String(accountList.length)}
+              stats={stats}
             />
-            <StatCard stats={stats} />
 
             <div className="mt-5 flex flex-col gap-3">
               <FilterTab

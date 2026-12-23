@@ -1,11 +1,9 @@
 import { useState } from "react";
 
 import PageBanner from "../components/PageBanner";
-import TotalCard from "../components/TotalCard";
-import StatCard from "../components/StatCard";
+import ServiceCard from "../components/ServiceCard";
 import Searchbar from "../components/Searchbar";
 import FilterTab from "../components/FilterTab";
-import DateSelector from "../components/DateSelector";
 import AttendanceList from "../components/AttendanceList";
 import FloatingButton from "../components/FloatingButton";
 import FloatingButtonMenu from "../components/FloatingButtonMenu";
@@ -24,18 +22,18 @@ import {
   PAGINATION_PAGE_SIZE,
 } from "../utils/shared/PaginationUtils";
 
-import { sundayService } from "../data/summaryCards";
 import { members } from "../data/members";
 import SundayService_Banner from "../assets/SundayService_Banner.png";
 
 function SundayService() {
   const [search, setSearch] = useState("");
-  const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"));
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [page, setPage] = useState(1);
   const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
   const [activeAddModal, setActiveAddModal] = useState(null);
+  const [recordDate, setRecordDate] = useState("");
   const [attendees, setAttendees] = useState(members);
+
   const {
     handleAddAttendee,
     handleCloseAddMenu,
@@ -53,12 +51,22 @@ function SundayService() {
     search,
     selectedFilter,
   );
+
   const {
     totalPages,
     currentPage,
     paginatedItems: paginatedMembers,
   } = getPaginationData(filteredMembers, page);
+
   const stats = getSundayServiceStats(attendees);
+
+  const dateLabel = recordDate
+    ? new Date(`${recordDate}T00:00`).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "Dec 21, 2026 • 9:30 AM";
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -69,6 +77,7 @@ function SundayService() {
           title="Sunday Service"
           description="Track attendance, stay connected, and grow together in faith every Sunday."
         />
+
         <div className="relative z-10 -mt-6 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
           <Searchbar
             value={search}
@@ -77,18 +86,17 @@ function SundayService() {
               setPage(1);
             }}
           />
+
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard
-              {...sundayService.total}
+            <ServiceCard
+              subtitle="Latest Service Total"
+              label="Attendees"
               value={String(attendees.length)}
+              stats={stats}
+              dateLabel={dateLabel}
             />
-            <StatCard stats={stats} />
 
-            <div className="mt-1.5">
-              <DateSelector value={date} onChange={setDate} />
-            </div>
-
-            <div className=" mt-5 flex flex-col gap-3">
+            <div className="mt-5 flex flex-col gap-3">
               <FilterTab
                 options={SUNDAY_SERVICE_FILTER_OPTIONS}
                 selected={selectedFilter}
@@ -99,7 +107,10 @@ function SundayService() {
               />
             </div>
 
-            <AttendanceList rows={paginatedMembers} />
+            <AttendanceList
+              rows={paginatedMembers}
+              onStartRecord={setRecordDate}
+            />
           </div>
 
           <div className="mt-auto pt-3">
@@ -117,6 +128,7 @@ function SundayService() {
           </div>
         </div>
       </div>
+
       <FloatingButtonMenu
         isOpen={isAddMenuOpen}
         options={SUNDAY_SERVICE_ADD_OPTIONS}

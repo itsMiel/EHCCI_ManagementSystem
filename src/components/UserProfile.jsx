@@ -1,9 +1,19 @@
 import Profile_Avatar from "../assets/Profile_Avatar.png";
-import CategoryBadge from "./CategoryBadge";
 
-function UserProfile({ image, name, size = "size-16", email, badges = [] }) {
+function UserProfile({
+  image,
+  name,
+  email,
+  size = "size-16",
+  nameSize = "text-lg/tight",
+  emailSize = "text-sm/tight",
+  textGap = "gap-0",
+  reverse = false,
+}) {
   return (
-    <div className="flex items-center gap-3">
+    <div
+      className={`flex items-center ${reverse ? "flex-row-reverse justify-between" : ""}`}
+    >
       <div
         className={`shrink-0 overflow-hidden rounded-full border border-border ${size}`}
       >
@@ -14,21 +24,14 @@ function UserProfile({ image, name, size = "size-16", email, badges = [] }) {
         />
       </div>
 
-      <div className="flex flex-col items-start">
-        <span className="text-slate-700 font-medium text-base font-inter">
+      <div className={`flex min-w-0 flex-col items-start ${textGap}`}>
+        <span className={`text-slate-700 font-medium font-inter ${nameSize}`}>
           {name}
         </span>
         {email && (
-          <span className="text-sm text-slate-500 font-inter font-normal">
+          <span className={`text-slate-500 font-inter font-normal ${emailSize}`}>
             {email}
           </span>
-        )}
-        {badges.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            {badges.map((badge) => (
-              <CategoryBadge key={badge} category={badge} />
-            ))}
-          </div>
         )}
       </div>
     </div>
