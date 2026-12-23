@@ -15,7 +15,7 @@ function CellgroupStat({ stats }) {
         </div>
       ))}
     </div>
-  )
+  );
 }
 
-export default CellgroupStat
+export default CellgroupStat;

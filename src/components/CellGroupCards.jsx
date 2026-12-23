@@ -1,5 +1,5 @@
-import Profile_Avatar from '../assets/Profile_Avatar.png'
-import CategoryBadge from './CategoryBadge'
+import Profile_Avatar from "../assets/Profile_Avatar.png";
+import CategoryBadge from "./CategoryBadge";
 
 function CellGroupCards({
   groupName,
@@ -9,7 +9,7 @@ function CellGroupCards({
   members = [],
   onViewAll,
 }) {
-  const groupLetter = groupName?.match(/([A-E])$/i)?.[1]?.toUpperCase() ?? 'A'
+  const groupLetter = groupName?.match(/([A-E])$/i)?.[1]?.toUpperCase() ?? "A";
 
   return (
     <div className="min-w-0 rounded-xl px-3 py-2 border border-border bg-cards-background shadow-xs">
@@ -24,8 +24,12 @@ function CellGroupCards({
           </div>
 
           <div className="flex min-w-0 flex-col items-start">
-            <h2 className="text-md font-semibold text-slate-700 font-inter">{name}</h2>
-            <span className="text-xs font-normal text-slate-400 font-inter">{address}</span>
+            <h2 className="text-md font-semibold text-slate-700 font-inter">
+              {name}
+            </h2>
+            <span className="text-xs font-normal text-slate-400 font-inter">
+              {address}
+            </span>
 
             <CategoryBadge category={role} className="mt-1 self-start" />
           </div>
@@ -40,26 +44,31 @@ function CellGroupCards({
             <h2 className="text-md font-semibold text-slate-700 font-manrope">
               Cell Group
             </h2>
-            <span className="text-xs font-normal text-slate-400 font-inter">Growing together in christ</span>
+            <span className="text-xs font-normal text-slate-400 font-inter">
+              Growing together in christ
+            </span>
           </div>
         </div>
 
         <div className="flex items-center justify-between border-t border-border pt-3">
           <div className="flex-col flex gap-1">
-            <h2 className="text-sm text-slate-400 leading-none font-manrope">Members</h2>
-            <span className="text-2xl text-slate-700 font-bold leading-none text-center font-manrope">{members.length}</span>
+            <h2 className="text-sm text-slate-400 leading-none font-manrope">
+              Members
+            </h2>
+            <span className="text-2xl text-slate-700 font-bold leading-none text-center font-manrope">
+              {members.length}
+            </span>
           </div>
           <button
-            type="button" 
+            type="button"
             onClick={onViewAll}
             className="font-inter rounded-md bg-bgButton px-3 py-2 text-xs font-medium text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton cursor-pointer"
           >
-              View All
+            View All
           </button>
         </div>
-
       </div>
     </div>
-  )
+  );
 }
-export default CellGroupCards
+export default CellGroupCards;

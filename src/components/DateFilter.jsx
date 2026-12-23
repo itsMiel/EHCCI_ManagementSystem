@@ -1,4 +1,4 @@
-import { Calendar } from 'lucide-react'
+import { Calendar } from "lucide-react";
 
 function DateFilter() {
   return (
@@ -13,7 +13,7 @@ function DateFilter() {
       </div>
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <Calendar className="w-5 text-icon-color"/>
+          <Calendar className="w-5 text-icon-color" />
           <span className="text-sm font-manrope text-slate-800 font-medium">
             Dec 14 - 20, 2026
           </span>
@@ -24,7 +24,7 @@ function DateFilter() {
         </span>
       </div>
     </div>
-  )
+  );
 }
 
-export default DateFilter
+export default DateFilter;

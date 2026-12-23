@@ -1,14 +1,14 @@
-import Icon from './Icon'
-import Profile_Avatar from '../assets/Profile_Avatar.png'
-import useIsScrolled from '../utils/shared/useIsScrolled'
+import Icon from "./Icon";
+import Profile_Avatar from "../assets/Profile_Avatar.png";
+import useIsScrolled from "../utils/shared/useIsScrolled";
 
 function Header({ onMenuClick, sidebarOpen }) {
-  const isScrolled = useIsScrolled()
+  const isScrolled = useIsScrolled();
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-30 flex h-15 w-full items-center bg-header-background px-2 transition-shadow duration-300 ${
-        isScrolled ? 'shadow-sm' : ''
+        isScrolled ? "shadow-sm" : ""
       }`}
     >
       <div className="flex w-full items-center justify-between">
@@ -51,16 +51,22 @@ function Header({ onMenuClick, sidebarOpen }) {
             </span>
 
             <span className="flex flex-col text-left leading-tight">
-              <span className="text-sm font-semibold text-slate-700">Pastor</span>
+              <span className="text-sm font-semibold text-slate-700">
+                Pastor
+              </span>
               <span className="text-xs text-slate-400">Erwin</span>
             </span>
 
-            <Icon name="chevrondown" aria-hidden="true" className="text-sm text-slate-600" />
+            <Icon
+              name="chevrondown"
+              aria-hidden="true"
+              className="text-sm text-slate-600"
+            />
           </button>
         </div>
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

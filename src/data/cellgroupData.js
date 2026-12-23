@@ -1,3 +1,5 @@
+import { createMeeting } from '../utils/cell-group/CellGroupUtils'
+
 export const scheduleMeeting = {
   name: "Cell Cell Group",
   meetingDate: "2026-12-12",
@@ -5,15 +7,6 @@ export const scheduleMeeting = {
   frequency: "Weekly",
   location: "Pacac, Guimba,  Nueva Ecija"
 }
-
-function createMeeting(location) {
-  return { ...scheduleMeeting, location }
-}
-
-export const CELLGROUP_TYPES = {
-  attendee: { label: 'Attendees', dot: 'bg-orange-400' },
-  members: { label: 'Members', dot: 'bg-orange-200' },
-};
 
 //MONTHLY
 export const MEMBERS = 7

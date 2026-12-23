@@ -1,12 +1,12 @@
-import {ChevronRight} from 'lucide-react'
+import { ChevronRight } from "lucide-react";
 
 function SigninAction({
-  className = '',
-  mode = 'signin',
-  type = 'submit',
+  className = "",
+  mode = "signin",
+  type = "submit",
   ...props
 }) {
-  const label = mode === 'signup' ? 'Sign up' : 'Sign in'
+  const label = mode === "signup" ? "Sign up" : "Sign in";
 
   return (
     <button
@@ -15,9 +15,9 @@ function SigninAction({
       {...props}
     >
       {label}
-      <ChevronRight  size={16}/>
+      <ChevronRight size={16} />
     </button>
-  )
+  );
 }
 
-export default SigninAction
+export default SigninAction;

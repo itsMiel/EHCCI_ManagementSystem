@@ -1,52 +1,55 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import PageBanner from '../components/PageBanner'
-import AttendanceList from '../components/AttendanceList'
-import Pagination from '../components/Pagination'
-import DateSelector from '../components/DateSelector'
-import FilterTab from '../components/FilterTab'
-import Searchbar from '../components/Searchbar'
-import StatCard from '../components/StatCard'
-import TotalCard from '../components/TotalCard'
-import FloatingButton from '../components/FloatingButton'
-import FloatingButtonMenu from '../components/FloatingButtonMenu'
-import AddAttendee from '../modals/AddAttendee'
-import AddInviteAttendee from '../modals/AddInviteAttendee'
+import PageBanner from "../components/PageBanner";
+import AttendanceList from "../components/AttendanceList";
+import Pagination from "../components/Pagination";
+import DateSelector from "../components/DateSelector";
+import FilterTab from "../components/FilterTab";
+import Searchbar from "../components/Searchbar";
+import StatCard from "../components/StatCard";
+import TotalCard from "../components/TotalCard";
+import FloatingButton from "../components/FloatingButton";
+import FloatingButtonMenu from "../components/FloatingButtonMenu";
+import AddAttendee from "../modals/AddAttendee";
+import AddInviteAttendee from "../modals/AddInviteAttendee";
 import {
   createPrayerGatheringHandlers,
   filterPrayerGatheringMembers,
   PRAYER_GATHERING_ADD_OPTIONS,
   PRAYER_GATHERING_FILTER_OPTIONS,
-} from '../utils/prayer-gathering/PrayerGatheringUtils'
+} from "../utils/prayer-gathering/PrayerGatheringUtils";
 import {
   getPaginationData,
   PAGINATION_PAGE_SIZE,
-} from '../utils/shared/PaginationUtils'
+} from "../utils/shared/PaginationUtils";
 
-import PrayerGathering_Banner from '../assets/PrayerGathering_Banner.png'
-import { prayerGathering } from '../data/summaryCards'
+import PrayerGathering_Banner from "../assets/PrayerGathering_Banner.png";
+import { prayerGathering } from "../data/summaryCards";
 
 function PrayerGathering() {
-  const [search, setSearch] = useState('')
-  const [date, setDate] = useState(new Date().toLocaleDateString('en-CA'))
-  const [selectedFilter, setSelectedFilter] = useState('All')
-  const [page, setPage] = useState(1)
-  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false)
-  const [activeAddModal, setActiveAddModal] = useState(null)
+  const [search, setSearch] = useState("");
+  const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"));
+  const [selectedFilter, setSelectedFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
+  const [activeAddModal, setActiveAddModal] = useState(null);
   const {
     handleCloseAddMenu,
     handleSelectAddModal,
     handleToggleAddMenu,
     handleCloseAddModal,
-  } = createPrayerGatheringHandlers(setIsAddMenuOpen, setActiveAddModal)
+  } = createPrayerGatheringHandlers(setIsAddMenuOpen, setActiveAddModal);
 
   const filteredMembers = filterPrayerGatheringMembers(
     [],
     search,
-    selectedFilter
-  )
-  const { totalPages, currentPage, paginatedItems: paginatedMembers } =
-    getPaginationData(filteredMembers, page)
+    selectedFilter,
+  );
+  const {
+    totalPages,
+    currentPage,
+    paginatedItems: paginatedMembers,
+  } = getPaginationData(filteredMembers, page);
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -62,8 +65,8 @@ function PrayerGathering() {
           <Searchbar
             value={search}
             onChange={(value) => {
-              setSearch(value)
-              setPage(1)
+              setSearch(value);
+              setPage(1);
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
@@ -79,8 +82,8 @@ function PrayerGathering() {
                 options={PRAYER_GATHERING_FILTER_OPTIONS}
                 selected={selectedFilter}
                 onSelect={(value) => {
-                  setSelectedFilter(value)
-                  setPage(1)
+                  setSelectedFilter(value);
+                  setPage(1);
                 }}
               />
             </div>
@@ -96,7 +99,7 @@ function PrayerGathering() {
               pageSize={PAGINATION_PAGE_SIZE}
               onPageChange={(direction) =>
                 setPage(
-                  Math.max(1, Math.min(totalPages, currentPage + direction))
+                  Math.max(1, Math.min(totalPages, currentPage + direction)),
                 )
               }
             />
@@ -109,20 +112,17 @@ function PrayerGathering() {
         onClose={handleCloseAddMenu}
         onSelect={handleSelectAddModal}
       />
-      <FloatingButton
-        isOpen={isAddMenuOpen}
-        onClick={handleToggleAddMenu}
-      />
+      <FloatingButton isOpen={isAddMenuOpen} onClick={handleToggleAddMenu} />
       <AddAttendee
-        isOpen={activeAddModal === 'existing'}
+        isOpen={activeAddModal === "existing"}
         onClose={handleCloseAddModal}
       />
       <AddInviteAttendee
-        isOpen={activeAddModal === 'invite'}
+        isOpen={activeAddModal === "invite"}
         onClose={handleCloseAddModal}
       />
     </main>
-  )
+  );
 }
 
-export default PrayerGathering
+export default PrayerGathering;

@@ -1,54 +1,54 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import CellGroup_Banner from '../assets/CellGroup_Banner.png'
+import CellGroup_Banner from "../assets/CellGroup_Banner.png";
 
-import PageBanner from '../components/PageBanner'
-import StatCard from '../components/StatCard'
-import TotalCard from '../components/TotalCard'
-import Searchbar from '../components/Searchbar'
-import FilterTab from '../components/FilterTab'
-import CellGroupCards from '../components/CellGroupCards'
-import Pagination from '../components/Pagination'
-import FloatingButton from '../components/FloatingButton'
-import AddCellGroup from '../modals/AddCellGroup'
-import ViewCellGroup from '../modals/ViewCellGroup'
+import PageBanner from "../components/PageBanner";
+import StatCard from "../components/StatCard";
+import TotalCard from "../components/TotalCard";
+import Searchbar from "../components/Searchbar";
+import FilterTab from "../components/FilterTab";
+import CellGroupCards from "../components/CellGroupCards";
+import Pagination from "../components/Pagination";
+import FloatingButton from "../components/FloatingButton";
+import AddCellGroup from "../modals/AddCellGroup";
+import ViewCellGroup from "../modals/ViewCellGroup";
 import {
   filterCellGroupMembers,
   CELL_GROUP_FILTER_OPTIONS,
-} from '../utils/cell-group/ViewCellGroupUtils'
-import { createCellGroupHandlers } from '../utils/cell-group/CellGroupUtils'
+} from "../utils/cell-group/ViewCellGroupUtils";
+import { createCellGroupHandlers } from "../utils/cell-group/CellGroupUtils";
 import {
   getPaginationData,
   PAGINATION_PAGE_SIZE,
-} from '../utils/shared/PaginationUtils'
+} from "../utils/shared/PaginationUtils";
 
-import { cellGroups } from '../data/cellgroupData'
-import { cellGroup } from '../data/summaryCards'
+import { cellGroups } from "../data/cellgroupData";
+import { cellGroup } from "../data/summaryCards";
 
 function CellGroup() {
-  const [search, setSearch] = useState('')
-  const [selectedFilter, setSelectedFilter] = useState('All')
-  const [page, setPage] = useState(1)
-  const [activeAddModal, setActiveAddModal] = useState(null)
-  const [groups, setGroups] = useState(cellGroups)
-  const [selectedGroup, setSelectedGroup] = useState(null)
+  const [search, setSearch] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const [activeAddModal, setActiveAddModal] = useState(null);
+  const [groups, setGroups] = useState(cellGroups);
+  const [selectedGroup, setSelectedGroup] = useState(null);
   const {
     handleAddCellGroup,
     handleOpenAddCellGroup,
     handleOpenViewCellGroup,
     handleCloseCellGroupModal,
-  } = createCellGroupHandlers(setGroups, setActiveAddModal)
+  } = createCellGroupHandlers(setGroups, setActiveAddModal);
 
   const filteredCellGroups = filterCellGroupMembers(
     groups,
     search,
-    selectedFilter
-  )
+    selectedFilter,
+  );
   const {
     totalPages,
     currentPage,
     paginatedItems: paginatedCellGroups,
-  } = getPaginationData(filteredCellGroups, page)
+  } = getPaginationData(filteredCellGroups, page);
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -64,8 +64,8 @@ function CellGroup() {
           <Searchbar
             value={search}
             onChange={(value) => {
-              setSearch(value)
-              setPage(1)
+              setSearch(value);
+              setPage(1);
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
@@ -77,8 +77,8 @@ function CellGroup() {
                 options={CELL_GROUP_FILTER_OPTIONS}
                 selected={selectedFilter}
                 onSelect={(value) => {
-                  setSelectedFilter(value)
-                  setPage(1)
+                  setSelectedFilter(value);
+                  setPage(1);
                 }}
               />
             </div>
@@ -93,8 +93,8 @@ function CellGroup() {
                     key={group.id}
                     {...group}
                     onViewAll={() => {
-                      setSelectedGroup(group)
-                      handleOpenViewCellGroup()
+                      setSelectedGroup(group);
+                      handleOpenViewCellGroup();
                     }}
                   />
                 ))}
@@ -109,7 +109,7 @@ function CellGroup() {
                 pageSize={PAGINATION_PAGE_SIZE}
                 onPageChange={(direction) =>
                   setPage(
-                    Math.max(1, Math.min(totalPages, currentPage + direction))
+                    Math.max(1, Math.min(totalPages, currentPage + direction)),
                   )
                 }
               />
@@ -118,23 +118,23 @@ function CellGroup() {
         </div>
       </div>
       <FloatingButton
-        isOpen={activeAddModal === 'add-cell-group'}
+        isOpen={activeAddModal === "add-cell-group"}
         onClick={handleOpenAddCellGroup}
       />
-      {activeAddModal === 'view' && (
+      {activeAddModal === "view" && (
         <ViewCellGroup
           group={selectedGroup}
           onClose={handleCloseCellGroupModal}
         />
       )}
-      {activeAddModal === 'add-cell-group' && (
+      {activeAddModal === "add-cell-group" && (
         <AddCellGroup
           onClose={handleCloseCellGroupModal}
           onSubmit={handleAddCellGroup}
         />
       )}
     </main>
-  )
+  );
 }
 
-export default CellGroup
+export default CellGroup;

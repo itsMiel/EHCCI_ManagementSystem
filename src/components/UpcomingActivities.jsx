@@ -1,6 +1,6 @@
-import UpcomingActivitiesHeader from './UpcomingActivitiesHeader'
-import UpcomingActivitiesCards from './UpcomingActivitiesCards'
-import { upcomingActivities } from '../data/upcomingActivities'
+import UpcomingActivitiesHeader from "./UpcomingActivitiesHeader";
+import UpcomingActivitiesCards from "./UpcomingActivitiesCards";
+import { upcomingActivities } from "../data/upcomingActivities";
 
 function UpcomingActivities() {
   return (
@@ -23,7 +23,7 @@ function UpcomingActivities() {
         )}
       </div>
     </section>
-  )
+  );
 }
 
-export default UpcomingActivities
+export default UpcomingActivities;

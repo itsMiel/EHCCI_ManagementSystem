@@ -1,8 +1,8 @@
-import AttendeeType from './AttendeeType'
-import FormField from './FormField'
-import FormInput from './FormInput'
-import FormAction from './FormAction'
-import { useAttendeeForm } from '../utils/attendee/AddAttendeeUtils'
+import AttendeeType from "./AttendeeType";
+import FormField from "./FormField";
+import FormInput from "./FormInput";
+import FormAction from "./FormAction";
+import { useAttendeeForm } from "../utils/attendee/AddAttendeeUtils";
 
 function AttendeeForm({ onSubmit, onCancel }) {
   const {
@@ -11,11 +11,13 @@ function AttendeeForm({ onSubmit, onCancel }) {
     handleTypeChange,
     handleSubmit,
     handleCancel,
-  } = useAttendeeForm({ onSubmit, onCancel })
+  } = useAttendeeForm({ onSubmit, onCancel });
 
   return (
     <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
-      <h2 className="text-base -mb-1 font-semibold text-slate-800 font-manrope">Personal Information</h2>
+      <h2 className="text-base -mb-1 font-semibold text-slate-800 font-manrope">
+        Personal Information
+      </h2>
       <div className="mx-1.5 flex flex-col gap-1">
         <FormField id="name" label="Full Name" required>
           <FormInput
@@ -57,14 +59,11 @@ function AttendeeForm({ onSubmit, onCancel }) {
         </FormField>
       </div>
 
-      <AttendeeType
-        value={formData.category}
-        onChange={handleTypeChange}
-      />
+      <AttendeeType value={formData.category} onChange={handleTypeChange} />
 
       <FormAction onCancel={handleCancel} SubmitLabel="Add Attendee" />
     </form>
-  )
+  );
 }
 
-export default AttendeeForm
+export default AttendeeForm;

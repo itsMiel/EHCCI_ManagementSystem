@@ -1,41 +1,41 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import PageBanner from '../components/PageBanner'
-import TotalCard from '../components/TotalCard'
-import StatCard from '../components/StatCard'
-import Searchbar from '../components/Searchbar'
-import FilterTab from '../components/FilterTab'
-import DateSelector from '../components/DateSelector'
-import AttendanceList from '../components/AttendanceList'
-import FloatingButton from '../components/FloatingButton'
-import FloatingButtonMenu from '../components/FloatingButtonMenu'
-import AddAttendee from '../modals/AddAttendee'
-import AddNewAttendee from '../modals/AddNewAttendee'
-import  Pagination  from '../components/Pagination'
+import PageBanner from "../components/PageBanner";
+import TotalCard from "../components/TotalCard";
+import StatCard from "../components/StatCard";
+import Searchbar from "../components/Searchbar";
+import FilterTab from "../components/FilterTab";
+import DateSelector from "../components/DateSelector";
+import AttendanceList from "../components/AttendanceList";
+import FloatingButton from "../components/FloatingButton";
+import FloatingButtonMenu from "../components/FloatingButtonMenu";
+import AddAttendee from "../modals/AddAttendee";
+import AddNewAttendee from "../modals/AddNewAttendee";
+import Pagination from "../components/Pagination";
 import {
   createSundayServiceHandlers,
   filterSundayServiceMembers,
   getSundayServiceStats,
   SUNDAY_SERVICE_ADD_OPTIONS,
   SUNDAY_SERVICE_FILTER_OPTIONS,
-} from '../utils/sunday-service/SundayServiceUtils'
+} from "../utils/sunday-service/SundayServiceUtils";
 import {
   getPaginationData,
   PAGINATION_PAGE_SIZE,
-} from '../utils/shared/PaginationUtils'
+} from "../utils/shared/PaginationUtils";
 
-import { sundayService } from '../data/summaryCards'
-import { members } from '../data/members'
-import SundayService_Banner from '../assets/SundayService_Banner.png'
+import { sundayService } from "../data/summaryCards";
+import { members } from "../data/members";
+import SundayService_Banner from "../assets/SundayService_Banner.png";
 
 function SundayService() {
-  const [search, setSearch] = useState('')
-  const [date, setDate] = useState(new Date().toLocaleDateString('en-CA'))
-  const [selectedFilter, setSelectedFilter] = useState('All')
-  const [page, setPage] = useState(1)
-  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false)
-  const [activeAddModal, setActiveAddModal] = useState(null)
-  const [attendees, setAttendees] = useState(members)
+  const [search, setSearch] = useState("");
+  const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"));
+  const [selectedFilter, setSelectedFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
+  const [activeAddModal, setActiveAddModal] = useState(null);
+  const [attendees, setAttendees] = useState(members);
   const {
     handleAddAttendee,
     handleCloseAddMenu,
@@ -45,22 +45,24 @@ function SundayService() {
   } = createSundayServiceHandlers(
     setAttendees,
     setIsAddMenuOpen,
-    setActiveAddModal
-  )
+    setActiveAddModal,
+  );
 
   const filteredMembers = filterSundayServiceMembers(
     attendees,
     search,
-    selectedFilter
-  )
-  const { totalPages, currentPage, paginatedItems: paginatedMembers } =
-    getPaginationData(filteredMembers, page)
-  const stats = getSundayServiceStats(attendees)
+    selectedFilter,
+  );
+  const {
+    totalPages,
+    currentPage,
+    paginatedItems: paginatedMembers,
+  } = getPaginationData(filteredMembers, page);
+  const stats = getSundayServiceStats(attendees);
 
   return (
     <main className="min-h-dvh w-full bg-cream">
       <div className="pt-5 sm:px-4 lg:px-8">
-
         <PageBanner
           image={SundayService_Banner}
           imageAlt="Church members"
@@ -71,12 +73,15 @@ function SundayService() {
           <Searchbar
             value={search}
             onChange={(value) => {
-              setSearch(value)
-              setPage(1)
+              setSearch(value);
+              setPage(1);
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard {...sundayService.total} value={String(attendees.length)} />
+            <TotalCard
+              {...sundayService.total}
+              value={String(attendees.length)}
+            />
             <StatCard stats={stats} />
 
             <div className="mt-1.5">
@@ -88,8 +93,8 @@ function SundayService() {
                 options={SUNDAY_SERVICE_FILTER_OPTIONS}
                 selected={selectedFilter}
                 onSelect={(value) => {
-                  setSelectedFilter(value)
-                  setPage(1)
+                  setSelectedFilter(value);
+                  setPage(1);
                 }}
               />
             </div>
@@ -105,7 +110,7 @@ function SundayService() {
               pageSize={PAGINATION_PAGE_SIZE}
               onPageChange={(direction) =>
                 setPage(
-                  Math.max(1, Math.min(totalPages, currentPage + direction))
+                  Math.max(1, Math.min(totalPages, currentPage + direction)),
                 )
               }
             />
@@ -118,22 +123,19 @@ function SundayService() {
         onClose={handleCloseAddMenu}
         onSelect={handleSelectAddModal}
       />
-      <FloatingButton
-        isOpen={isAddMenuOpen}
-        onClick={handleToggleAddMenu}
-      />
+      <FloatingButton isOpen={isAddMenuOpen} onClick={handleToggleAddMenu} />
       <AddAttendee
-        isOpen={activeAddModal === 'existing'}
+        isOpen={activeAddModal === "existing"}
         onClose={handleCloseAddModal}
         onSubmit={handleAddAttendee}
       />
       <AddNewAttendee
-        isOpen={activeAddModal === 'new'}
+        isOpen={activeAddModal === "new"}
         onClose={handleCloseAddModal}
         onSubmit={handleAddAttendee}
       />
     </main>
-  )
+  );
 }
 
-export default SundayService
+export default SundayService;

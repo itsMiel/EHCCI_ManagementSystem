@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react'
-import { Outlet } from 'react-router-dom'
-import Header from './Header'
-import Sidebar from './Sidebar'
+import { useEffect, useState } from "react";
+import { Outlet } from "react-router-dom";
+import Header from "./Header";
+import Sidebar from "./Sidebar";
 
 function Layout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
-    if (!sidebarOpen || window.matchMedia('(min-width: 768px)').matches) return
+    if (!sidebarOpen || window.matchMedia("(min-width: 768px)").matches) return;
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [sidebarOpen])
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [sidebarOpen]);
 
   return (
     <>
@@ -30,7 +30,7 @@ function Layout() {
         <Outlet />
       </div>
     </>
-  )
+  );
 }
 
-export default Layout
+export default Layout;

@@ -8,15 +8,15 @@ function OverviewAction({ actions, value, onChange }) {
           onClick={() => onChange(action.value)}
           className={`rounded-full px-3 py-1 text-xs font-inter font-medium transition-all duration-300 ease-in-out ${
             value === action.value
-              ? 'bg-white text-textColor shadow-sm'
-              : 'text-slate-500 hover:text-slate-700'
+              ? "bg-white text-textColor shadow-sm"
+              : "text-slate-500 hover:text-slate-700"
           }`}
         >
           {action.label}
         </button>
       ))}
     </div>
-  )
+  );
 }
 
-export default OverviewAction
+export default OverviewAction;

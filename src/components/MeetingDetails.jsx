@@ -1,21 +1,25 @@
-import { ChevronRight } from 'lucide-react'
-import Icon from './Icon'
+import { ChevronRight } from "lucide-react";
+import Icon from "./Icon";
 import {
   getMeetingDay,
   getMeetingDayNumber,
   getMeetingMonth,
-} from '../utils/meeting/ScheduleMeetingUtils'
+} from "../utils/meeting/ScheduleMeetingUtils";
 
 function MeetingDetails({ meeting }) {
-  const meetingDay = getMeetingDay(meeting.meetingDate)
-  const meetingDayNumber = getMeetingDayNumber(meeting.meetingDate)
-  const meetingMonth = getMeetingMonth(meeting.meetingDate)
+  const meetingDay = getMeetingDay(meeting.meetingDate);
+  const meetingDayNumber = getMeetingDayNumber(meeting.meetingDate);
+  const meetingMonth = getMeetingMonth(meeting.meetingDate);
 
   return (
     <section className="flex w-full flex-col items-start rounded-xl bg-cards-background p-3 shadow-sm">
       <div className="flex w-full flex-col gap-1 border-b border-border pb-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-700 font-manrope">
-          <Icon name="calendar" aria-hidden="true" className="text-icon-color" />
+          <Icon
+            name="calendar"
+            aria-hidden="true"
+            className="text-icon-color"
+          />
           Meeting Schedule
         </h2>
 
@@ -43,7 +47,11 @@ function MeetingDetails({ meeting }) {
       <div className="flex w-full items-center justify-between gap-2 pt-3">
         <div className="flex min-w-0 flex-col">
           <h3 className="flex items-center gap-2 text-xs font-semibold text-slate-500 font-manrope">
-            <Icon name="map-pin" aria-hidden="true" className="text-icon-color" />
+            <Icon
+              name="map-pin"
+              aria-hidden="true"
+              className="text-icon-color"
+            />
             Meeting Location
           </h3>
           <a
@@ -66,7 +74,7 @@ function MeetingDetails({ meeting }) {
         </a>
       </div>
     </section>
-  )
+  );
 }
 
-export default MeetingDetails
+export default MeetingDetails;

@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus } from "lucide-react";
 
 function FloatingButton({ onClick, isOpen = false }) {
   return (
@@ -20,11 +20,11 @@ function FloatingButton({ onClick, isOpen = false }) {
         aria-hidden="true"
         size={24}
         className={`transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          isOpen ? 'rotate-45' : 'rotate-0'
+          isOpen ? "rotate-45" : "rotate-0"
         }`}
       />
     </button>
-  )
+  );
 }
 
-export default FloatingButton
+export default FloatingButton;

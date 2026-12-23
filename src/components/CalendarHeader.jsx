@@ -1,10 +1,9 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { getMonthLabel } from '../utils/calendar/CalendarUtils'
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getMonthLabel } from "../utils/calendar/CalendarUtils";
 
 function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
   return (
     <div className="flex items-center justify-between">
-
       <div className="flex items-center gap-2">
         <h2 className="text-slate-900 font-manrope font-semibold text-base">
           Calendar
@@ -18,28 +17,28 @@ function CalendarHeader({ year, month, onPrev, onNext, onToday }) {
       </div>
 
       <div className="flex items-center justify-center gap-2">
-        <button 
+        <button
           onClick={onPrev}
           aria-label="Previous Month"
           className="rounded-full border border-border bg-transparent p-1 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
         >
-          <ChevronLeft className="text-slate-700" size={18}/>
+          <ChevronLeft className="text-slate-700" size={18} />
         </button>
-         
-          <span className="text-slate-600 font-manrope font-normal text-xs">
-            {getMonthLabel(year, month)}
-          </span>
 
-        <button 
+        <span className="text-slate-600 font-manrope font-normal text-xs">
+          {getMonthLabel(year, month)}
+        </span>
+
+        <button
           onClick={onNext}
           aria-label="Next Month"
           className="rounded-full border border-border bg-transparent p-1 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
         >
-          <ChevronRight className="text-slate-700" size={18}/>
+          <ChevronRight className="text-slate-700" size={18} />
         </button>
       </div>
     </div>
-  )
+  );
 }
 
-export default CalendarHeader
+export default CalendarHeader;

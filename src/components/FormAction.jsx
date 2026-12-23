@@ -1,17 +1,16 @@
 function FormAction({
   onCancel,
-  CancelLabel = 'Cancel',
-  cancelClassName = '',
+  CancelLabel = "Cancel",
+  cancelClassName = "",
   SubmitLabel,
 }) {
   return (
     <div className="mt-2 flex justify-end gap-2">
-
       <button
         type="button"
         onClick={onCancel}
         className={`rounded-xl border bg-transparent px-4 py-2 text-sm font-manrope transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton ${
-          cancelClassName || 'border-border text-slate-600 hover:bg-slate-50'
+          cancelClassName || "border-border text-slate-600 hover:bg-slate-50"
         }`}
       >
         {CancelLabel}
@@ -23,9 +22,8 @@ function FormAction({
       >
         {SubmitLabel}
       </button>
-
     </div>
-  )
+  );
 }
 
-export default FormAction
+export default FormAction;

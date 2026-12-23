@@ -1,14 +1,20 @@
-import { ChevronRight,  ChevronLeft } from 'lucide-react'
+import { ChevronRight, ChevronLeft } from "lucide-react";
 
-function Pagination({ currentPage, totalPages, totalItems, pageSize, onPageChange }) {
-  const start = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1
-  const end = Math.min(currentPage * pageSize, totalItems)
+function Pagination({
+  currentPage,
+  totalPages,
+  totalItems,
+  pageSize,
+  onPageChange,
+}) {
+  const start = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+  const end = Math.min(currentPage * pageSize, totalItems);
 
   return (
     <div className="flex items-center justify-between py-2.5 px-4 bg-icon-bg/20 rounded-2xl">
-        <span className="text-slate-500 font-manrope font-normal text-xs">
-          Showing {start}-{end} of {totalItems}
-        </span>
+      <span className="text-slate-500 font-manrope font-normal text-xs">
+        Showing {start}-{end} of {totalItems}
+      </span>
 
       <div className="flex items-center justify-center gap-1">
         <button
@@ -34,7 +40,7 @@ function Pagination({ currentPage, totalPages, totalItems, pageSize, onPageChang
         </button>
       </div>
     </div>
-  )
+  );
 }
 
-export default Pagination
+export default Pagination;

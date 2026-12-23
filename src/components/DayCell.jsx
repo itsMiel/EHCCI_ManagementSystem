@@ -6,8 +6,8 @@ export default function DayCell({ day, eventTypes, isSelected, onClick }) {
   const style = isSelected
     ? "bg-[#8A3B0C] text-white"
     : hasEvents
-    ? "bg-[#FDEFE4] text-stone-800 hover:bg-[#FADFCB]"
-    : "text-stone-800 hover:bg-stone-100";
+      ? "bg-[#FDEFE4] text-stone-800 hover:bg-[#FADFCB]"
+      : "text-stone-800 hover:bg-stone-100";
 
   return (
     <button

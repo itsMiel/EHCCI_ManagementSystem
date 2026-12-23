@@ -3,43 +3,28 @@ import CalendarHeader from "./CalendarHeader";
 import Legend from "./Legend";
 import CalendarGrid from "./CalendarGrid";
 import { EVENTS } from "../data/CalendarData";
-import { toDateKey } from "../utils/calendar/CalendarUtils";
+import {
+  createCalendarNavigationHandlers,
+  toDateKey,
+} from "../utils/calendar/CalendarUtils";
 
 export default function Calendar() {
   const today = new Date();
 
   const [year, setYear] = useState(today.getFullYear());
-  const [month, setMonth] = useState(today.getMonth()); 
+  const [month, setMonth] = useState(today.getMonth());
 
   const [selected, setSelected] = useState(
-    toDateKey(today.getFullYear(), today.getMonth(), today.getDate())
+    toDateKey(today.getFullYear(), today.getMonth(), today.getDate()),
   );
-
-  const goPrev = () => {
-    if (month === 0) {
-      setMonth(11);
-      setYear(year - 1);
-    } else {
-      setMonth(month - 1);
-    }
-  };
-
-  const goNext = () => {
-    if (month === 11) {
-      setMonth(0);
-      setYear(year + 1);
-    } else {
-      setMonth(month + 1);
-    }
-  };
-
-  const goToday = () => {
-    setYear(today.getFullYear());
-    setMonth(today.getMonth());
-    setSelected(
-      toDateKey(today.getFullYear(), today.getMonth(), today.getDate())
-    );
-  };
+  const { goPrev, goNext, goToday } = createCalendarNavigationHandlers({
+    year,
+    month,
+    today,
+    setYear,
+    setMonth,
+    setSelected,
+  });
 
   return (
     <section className="mt-5 w-full max-w-sm rounded-2xl bg-cards-background p-3 shadow-sm ">

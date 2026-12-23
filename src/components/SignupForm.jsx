@@ -1,25 +1,12 @@
-import FormInput from './FormInput'
-import { useState } from 'react'
-import { Lock, Mail, Phone, MapPin, Eye, EyeOff } from 'lucide-react'
+import FormInput from "./FormInput";
+import { useState } from "react";
+import { Lock, Mail, Phone, MapPin, Eye, EyeOff } from "lucide-react";
+import { useSignupForm } from "../utils/auth/SignupFormUtils";
 
 function SignupForm() {
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [error, setError] = useState('')
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const password = formData.get('password')
-    const confirmPassword = formData.get('confirmpassword')
-
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.')
-      return
-    }
-
-    setError('')
-  }
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const { error, handleSubmit } = useSignupForm();
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
@@ -30,7 +17,7 @@ function SignupForm() {
         >
           Full Name
         </label>
-        <FormInput 
+        <FormInput
           id="fullname"
           name="fullname"
           type="text"
@@ -95,7 +82,7 @@ function SignupForm() {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label 
+        <label
           htmlFor="password"
           className="font-manrope text-sm font-semibold text-slate-700"
         >
@@ -109,7 +96,7 @@ function SignupForm() {
           <FormInput
             id="password"
             name="password"
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             minLength={8}
             required
@@ -119,9 +106,9 @@ function SignupForm() {
           />
           <button
             type="button"
-            onMouseDown={(e) => e.preventDefault()} 
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => setShowPassword(!showPassword)}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
           >
             {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
@@ -141,7 +128,7 @@ function SignupForm() {
           <FormInput
             id="confirmpassword"
             name="confirmpassword"
-            type={showConfirmPassword ? 'text' : 'password'}
+            type={showConfirmPassword ? "text" : "password"}
             autoComplete="new-password"
             minLength={8}
             required
@@ -151,9 +138,9 @@ function SignupForm() {
           />
           <button
             type="button"
-            onMouseDown={(e) => e.preventDefault()} 
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
           >
             {showConfirmPassword ? <Eye size={18} /> : <EyeOff size={18} />}
@@ -167,7 +154,7 @@ function SignupForm() {
         </p>
       )}
     </form>
-  )
+  );
 }
 
-export default SignupForm
+export default SignupForm;

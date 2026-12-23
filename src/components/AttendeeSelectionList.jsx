@@ -1,5 +1,4 @@
-
-import CategoryBadge from './CategoryBadge'
+import CategoryBadge from "./CategoryBadge";
 
 function AttendeeSelectionList({ attendees, onSelect, hasSearch = false }) {
   return (
@@ -8,8 +7,8 @@ function AttendeeSelectionList({ attendees, onSelect, hasSearch = false }) {
         <div className="flex items-center justify-center px-4 py-3 text-center">
           <p className="font-inter text-sm text-slate-500">
             {hasSearch
-              ? 'No matching attendees found.'
-              : 'Search for an existing attendee'}
+              ? "No matching attendees found."
+              : "Search for an existing attendee"}
           </p>
         </div>
       ) : (
@@ -25,12 +24,11 @@ function AttendeeSelectionList({ attendees, onSelect, hasSearch = false }) {
                     {member.name}
                   </span>
 
-                  <span className="text-red-500" aria-hidden="true">•</span>
+                  <span className="text-red-500" aria-hidden="true">
+                    •
+                  </span>
 
-                  <CategoryBadge
-                    category={member.category}
-                    variant="plain"
-                  />
+                  <CategoryBadge category={member.category} variant="plain" />
                 </div>
 
                 <span className="text-xs text-slate-500 font-inter font-normal">
@@ -43,16 +41,13 @@ function AttendeeSelectionList({ attendees, onSelect, hasSearch = false }) {
                 onClick={() => onSelect?.(member)}
                 className="shrink-0"
               >
-                <CategoryBadge
-                  category="Select"
-                  className="shrink-0"
-                />
+                <CategoryBadge category="Select" className="shrink-0" />
               </button>
             </div>
           ))}
         </div>
       )}
     </div>
-  )
+  );
 }
-export default AttendeeSelectionList
+export default AttendeeSelectionList;

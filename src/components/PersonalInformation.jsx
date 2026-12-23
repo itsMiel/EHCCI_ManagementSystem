@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from "lucide-react";
 
 function PersonalInformation({
   name,
@@ -37,8 +37,8 @@ function PersonalInformation({
               Assign Role:
             </dt>
             <dd className="mt-2 flex w-full max-w-56 min-w-0 items-center justify-between rounded-lg border border-border px-3 py-1.5 font-inter text-sm text-slate-700">
-              <span className={role ? 'text-slate-700' : 'text-slate-400'}>
-                {role || 'Select role'}
+              <span className={role ? "text-slate-700" : "text-slate-400"}>
+                {role || "Select role"}
               </span>
               <ChevronDown
                 aria-hidden="true"
@@ -50,7 +50,7 @@ function PersonalInformation({
         )}
       </dl>
     </div>
-  )
+  );
 }
 
-export default PersonalInformation
+export default PersonalInformation;

@@ -1,8 +1,9 @@
-import { CELLGROUP_TYPES, cellGroups } from '../data/cellgroupData'
-import { getCellgroupChartData, pct } from '../utils/cell-group/ChartUtilities'
+import { CELLGROUP_TYPES } from "../data/chartLegendData";
+import { cellGroups } from "../data/cellgroupData";
+import { getCellgroupChartData, pct } from "../utils/cell-group/ChartUtilities";
 
 function CellGroupChart() {
-  const { data, axisMax, ticks } = getCellgroupChartData(cellGroups)
+  const { data, axisMax, ticks } = getCellgroupChartData(cellGroups);
 
   return (
     <div className="space-y-4">
@@ -40,7 +41,7 @@ function CellGroupChart() {
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-export default CellGroupChart
+export default CellGroupChart;

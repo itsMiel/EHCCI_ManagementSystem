@@ -1,4 +1,4 @@
-import AttendanceTable from './AttendanceTable'
+import AttendanceTable from "./AttendanceTable";
 
 function AttendanceList({ rows = [] }) {
   return (
@@ -24,7 +24,7 @@ function AttendanceList({ rows = [] }) {
         </div>
       )}
     </section>
-  )
+  );
 }
 
-export default AttendanceList
+export default AttendanceList;

@@ -1,3 +1,7 @@
+export function createMeeting(schedule, location) {
+  return { ...schedule, location }
+}
+
 export function createCellGroupHandlers(setGroups, setActiveAddModal) {
   return {
     handleAddCellGroup: (newGroup) => {

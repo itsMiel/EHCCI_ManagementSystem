@@ -1,4 +1,4 @@
-import Icon from './Icon'
+import Icon from "./Icon";
 
 function Searchbar({ value, onChange }) {
   return (
@@ -9,13 +9,14 @@ function Searchbar({ value, onChange }) {
         className="h-5 w-5 shrink-0 text-slate-500"
       />
 
-      <input 
+      <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search by name..."
-        className="w-full bg-transparent px-3 py-1 font-inter text-sm font-normal text-slate-700 outline-none placeholder:text-slate-500"/>
+        className="w-full bg-transparent px-3 py-1 font-inter text-sm font-normal text-slate-700 outline-none placeholder:text-slate-500"
+      />
     </div>
-  )
+  );
 }
-export default Searchbar
+export default Searchbar;

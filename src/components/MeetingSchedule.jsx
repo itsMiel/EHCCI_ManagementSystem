@@ -1,7 +1,7 @@
-import { Calendar, ChevronDown } from 'lucide-react'
+import { Calendar, ChevronDown } from "lucide-react";
 
 function MeetingSchedule({
-  dateId = 'scheduleDate',
+  dateId = "scheduleDate",
   date,
   frequency,
   onChange,
@@ -9,7 +9,6 @@ function MeetingSchedule({
 }) {
   return (
     <div className="flex items-stretch rounded-xl bg-cards-background shadow-sm px-4 py-3">
-
       <div className="relative flex flex-1 flex-col">
         <label htmlFor={dateId} className="text-xs text-slate-500 font-inter">
           Date
@@ -24,13 +23,19 @@ function MeetingSchedule({
           required
           className="w-full appearance-none bg-transparent pr-7 font-inter text-sm text-slate-900 outline-none [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:opacity-0"
         />
-        <Calendar className="pointer-events-none absolute bottom-0.5 right-1 size-4 text-slate-700" size={16} />
+        <Calendar
+          className="pointer-events-none absolute bottom-0.5 right-1 size-4 text-slate-700"
+          size={16}
+        />
       </div>
 
       <div className="mx-4 w-px bg-slate-300" />
 
       <div className="relative flex flex-1 flex-col">
-        <label htmlFor="scheduleFrequency" className="text-xs text-slate-500 font-inter">
+        <label
+          htmlFor="scheduleFrequency"
+          className="text-xs text-slate-500 font-inter"
+        >
           Frequency
         </label>
 
@@ -41,10 +46,12 @@ function MeetingSchedule({
           onChange={onChange}
           required
           className={`w-full appearance-none bg-transparent pr-7 font-inter text-sm outline-none 
-            ${frequency === '' ? 'text-slate-400' : 'text-slate-900'}
+            ${frequency === "" ? "text-slate-400" : "text-slate-900"}
           `}
         >
-          <option value="" disabled>Select frequency</option>
+          <option value="" disabled>
+            Select frequency
+          </option>
           {frequencyOptions.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
@@ -52,10 +59,13 @@ function MeetingSchedule({
           ))}
         </select>
 
-        <ChevronDown className="pointer-events-none absolute bottom-0.5 right-1 size-4 text-slate-700" size={16} />
+        <ChevronDown
+          className="pointer-events-none absolute bottom-0.5 right-1 size-4 text-slate-700"
+          size={16}
+        />
       </div>
     </div>
-  )
+  );
 }
 
-export default MeetingSchedule
+export default MeetingSchedule;

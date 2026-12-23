@@ -12,13 +12,19 @@ function OverallStats({ Icon, title, subtitle, value }) {
           />
         </div>
         <div className="flex min-w-0 flex-col">
-          <span className="font-inter text-base font-medium leading-snug text-slate-800">{title}</span>
-          <span className="font-inter text-sm leading-relaxed text-slate-500">{subtitle}</span>
+          <span className="font-inter text-base font-medium leading-snug text-slate-800">
+            {title}
+          </span>
+          <span className="font-inter text-sm leading-relaxed text-slate-500">
+            {subtitle}
+          </span>
         </div>
       </div>
-      <span className="font-inter text-4xl font-bold leading-none text-totalCards">{value}</span>
+      <span className="font-inter text-4xl font-bold leading-none text-totalCards">
+        {value}
+      </span>
     </div>
-  )
+  );
 }
 
-export default OverallStats
+export default OverallStats;

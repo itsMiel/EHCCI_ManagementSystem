@@ -1,6 +1,6 @@
-import SigninHeader from '../components/SigninHeader'
-import SigninForm from '../components/SigninForm'
-import SigninAction from '../components/SigninAction'
+import SigninHeader from "../components/SigninHeader";
+import SigninForm from "../components/SigninForm";
+import SigninAction from "../components/SigninAction";
 
 function Signin() {
   return (
@@ -13,18 +13,21 @@ function Signin() {
         </div>
 
         <div className="mt-5 px-2">
-          <SigninAction type="submit"/>
+          <SigninAction type="submit" />
         </div>
 
         <p className="mt-3 text-center font-manrope text-xs  text-slate-600">
-          Don't have an account?{' '}
-          <a href="/signup" className="font-normal font-manrope text-blue-600 hover:underline">
+          Don't have an account?{" "}
+          <a
+            href="/signup"
+            className="font-normal font-manrope text-blue-600 hover:underline"
+          >
             Sign up
           </a>
         </p>
       </div>
     </main>
-  )
+  );
 }
 
-export default Signin
+export default Signin;

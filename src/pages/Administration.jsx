@@ -1,37 +1,37 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import PageBanner from '../components/PageBanner'
-import TotalCard from '../components/TotalCard'
-import StatCard from '../components/StatCard'
-import Searchbar from '../components/Searchbar'
-import FilterTab from '../components/FilterTab'
-import ReviewUserAccount from '../modals/ReviewUserAccount'
-import ViewUserAccount from '../modals/ViewUserAccount'
-import AccountList from '../components/AccountList'
-import Pagination from '../components/Pagination'
+import PageBanner from "../components/PageBanner";
+import TotalCard from "../components/TotalCard";
+import StatCard from "../components/StatCard";
+import Searchbar from "../components/Searchbar";
+import FilterTab from "../components/FilterTab";
+import ReviewUserAccount from "../modals/ReviewUserAccount";
+import ViewUserAccount from "../modals/ViewUserAccount";
+import AccountList from "../components/AccountList";
+import Pagination from "../components/Pagination";
 import {
   ADMINISTRATION_FILTER_OPTIONS,
   createAdministrationPageHandlers,
   filterAdministrationAccounts,
   getAdministrationStats,
-} from '../utils/administration/AdministrationUtils'
+} from "../utils/administration/AdministrationUtils";
 import {
   getPaginationData,
   PAGINATION_PAGE_SIZE,
-} from '../utils/shared/PaginationUtils'
+} from "../utils/shared/PaginationUtils";
 
-import { accounts } from '../data/accountData'
+import { accounts } from "../data/accountData";
 
-import { administration } from '../data/summaryCards'
-import Administration_Banner from '../assets/Administration_Banner.png'
+import { administration } from "../data/summaryCards";
+import Administration_Banner from "../assets/Administration_Banner.png";
 
 function Administration() {
-  const [search, setSearch] = useState('')
-  const [selectedFilter, setSelectedFilter] = useState('All')
-  const [page, setPage] = useState(1)
-  const [activeModal, setActiveModal] = useState(null)
-  const [selectedAccount, setSelectedAccount] = useState(null)
-  const [accountList, setAccountList] = useState(accounts)
+  const [search, setSearch] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const [activeModal, setActiveModal] = useState(null);
+  const [selectedAccount, setSelectedAccount] = useState(null);
+  const [accountList, setAccountList] = useState(accounts);
 
   const {
     closeAccountModal,
@@ -43,17 +43,20 @@ function Administration() {
   } = createAdministrationPageHandlers(
     setAccountList,
     setActiveModal,
-    setSelectedAccount
-  )
+    setSelectedAccount,
+  );
 
   const filteredAccounts = filterAdministrationAccounts(
     accountList,
     search,
-    selectedFilter
-  )
-  const { totalPages, currentPage, paginatedItems: paginatedAccounts } =
-    getPaginationData(filteredAccounts, page)
-  const stats = getAdministrationStats(accountList)
+    selectedFilter,
+  );
+  const {
+    totalPages,
+    currentPage,
+    paginatedItems: paginatedAccounts,
+  } = getPaginationData(filteredAccounts, page);
+  const stats = getAdministrationStats(accountList);
 
   return (
     <main className="min-h-dvh w-full bg-cream">
@@ -69,12 +72,15 @@ function Administration() {
           <Searchbar
             value={search}
             onChange={(value) => {
-              setSearch(value)
-              setPage(1)
+              setSearch(value);
+              setPage(1);
             }}
           />
           <div className="mt-4 flex flex-1 flex-col gap-1.5">
-            <TotalCard {...administration.total} value={String(accountList.length)} />
+            <TotalCard
+              {...administration.total}
+              value={String(accountList.length)}
+            />
             <StatCard stats={stats} />
 
             <div className="mt-5 flex flex-col gap-3">
@@ -82,8 +88,8 @@ function Administration() {
                 options={ADMINISTRATION_FILTER_OPTIONS}
                 selected={selectedFilter}
                 onSelect={(value) => {
-                  setSelectedFilter(value)
-                  setPage(1)
+                  setSelectedFilter(value);
+                  setPage(1);
                 }}
               />
             </div>
@@ -103,7 +109,7 @@ function Administration() {
               pageSize={PAGINATION_PAGE_SIZE}
               onPageChange={(direction) =>
                 setPage(
-                  Math.max(1, Math.min(totalPages, currentPage + direction))
+                  Math.max(1, Math.min(totalPages, currentPage + direction)),
                 )
               }
             />
@@ -112,20 +118,20 @@ function Administration() {
       </div>
 
       <ReviewUserAccount
-        isOpen={activeModal === 'review'}
+        isOpen={activeModal === "review"}
         account={selectedAccount}
         onClose={closeAccountModal}
         onReject={handleReject}
         onAccept={handleAccept}
       />
       <ViewUserAccount
-        isOpen={activeModal === 'view'}
+        isOpen={activeModal === "view"}
         account={selectedAccount}
         onClose={closeAccountModal}
         onSetInactive={handleSetInactive}
       />
     </main>
-  )
+  );
 }
 
-export default Administration
+export default Administration;

@@ -9,7 +9,8 @@ export const badgeStyles = {
   Active: 'bg-green-100 text-green-700',
   Pending: 'bg-amber-100 text-amber-700',
   Reject: 'bg-red-100 text-red-700',
-  Inactive: 'bg-slate-100 text-slate-600'
+  Inactive: 'bg-slate-100 text-slate-600',
+  Completed: 'bg-green-100 text-green-700',
 }
 
 export const plainBadgeStyles = {

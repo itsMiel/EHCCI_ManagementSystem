@@ -1,16 +1,16 @@
-import { useRef } from 'react'
-import Icon from './Icon'
+import { useRef } from "react";
+import Icon from "./Icon";
 
-function DateSelector({value, onChange, label = 'Sunday Service Date'}) {
-  const inputRef = useRef(null)
+function DateSelector({ value, onChange, label = "Sunday Service Date" }) {
+  const inputRef = useRef(null);
 
-  const formatted = value 
-    ? new Date(value + 'T00:00:00').toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-    })
-    : 'Select a Date'
+  const formatted = value
+    ? new Date(value + "T00:00:00").toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "Select a Date";
 
   return (
     <div className="relative">
@@ -23,7 +23,9 @@ function DateSelector({value, onChange, label = 'Sunday Service Date'}) {
 
         <div className="flex flex-1 flex-col">
           <span className="text-xs text-slate-500">{label}</span>
-          <span className="text-sm font-medium text-slate-800">{formatted}</span>
+          <span className="text-sm font-medium text-slate-800">
+            {formatted}
+          </span>
         </div>
 
         <Icon name="chevrondown" className="text-slate-500" />
@@ -38,7 +40,7 @@ function DateSelector({value, onChange, label = 'Sunday Service Date'}) {
         tabIndex={-1}
       />
     </div>
-  )
+  );
 }
 
-export default DateSelector
+export default DateSelector;

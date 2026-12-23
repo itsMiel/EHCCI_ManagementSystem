@@ -1,9 +1,9 @@
-import { useState } from 'react'
-import { User, Lock, Eye, EyeOff } from 'lucide-react'
-import FormInput from './FormInput'
+import { useState } from "react";
+import { User, Lock, Eye, EyeOff } from "lucide-react";
+import FormInput from "./FormInput";
 
 function SigninForm() {
-  const [showPassword, setShowPassword] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <form className="flex flex-col gap-4">
@@ -39,7 +39,7 @@ function SigninForm() {
           <FormInput
             id="password"
             name="password"
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             icon={Lock}
             placeholder="Enter your password"
@@ -47,9 +47,9 @@ function SigninForm() {
           />
           <button
             type="button"
-            onMouseDown={(e) => e.preventDefault()} 
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => setShowPassword(!showPassword)}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
           >
             {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
@@ -57,7 +57,7 @@ function SigninForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }
 
-export default SigninForm
+export default SigninForm;

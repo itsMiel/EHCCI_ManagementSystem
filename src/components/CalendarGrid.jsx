@@ -8,11 +8,17 @@ import {
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-export default function CalendarGrid({ year, month, events, selected, onSelect }) {
+export default function CalendarGrid({
+  year,
+  month,
+  events,
+  selected,
+  onSelect,
+}) {
   const blanks = Array.from({ length: getFirstDayOffset(year, month) });
   const days = Array.from(
     { length: getDaysInMonth(year, month) },
-    (_, i) => i + 1
+    (_, i) => i + 1,
   );
 
   return (
