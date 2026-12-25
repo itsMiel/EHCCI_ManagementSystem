@@ -6,7 +6,7 @@ function SigninForm() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <form className="flex flex-col gap-4">
+    <form className="flex flex-col gap-2.5">
       <div className="flex flex-col gap-1">
         <label
           htmlFor="username"

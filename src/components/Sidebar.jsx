@@ -11,7 +11,7 @@ function Sidebar({ open, onClose }) {
         aria-hidden={!open}
         tabIndex={open ? 0 : -1}
         disabled={!open}
-        className={`fixed inset-x-0 bottom-0 top-0 z-40 bg-black/40 transition-opacity duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-0 z-40 bg-black/40 transition-opacity duration-400 ease-in-out motion-reduce:transition-none md:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={onClose}
@@ -19,7 +19,7 @@ function Sidebar({ open, onClose }) {
 
       <aside
         id="site-sidebar"
-        className={`fixed bottom-0 left-0 top-0 z-50 w-3/4 bg-sidebar-background p-2 shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
+        className={`fixed bottom-0 left-0 top-0 z-50 w-3/4 max-w-72 overflow-y-auto bg-sidebar-background p-2 shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none md:w-64 ${
           open ? "translate-x-0" : "-translate-x-full"
         } md:translate-x-0`}
       >
@@ -40,10 +40,10 @@ function Sidebar({ open, onClose }) {
           </div>
         </div>
 
-        <nav className="flex flex-col gap-6 py-2">
+        <nav className="flex flex-col gap-4 py-2">
           {sections.map(({ title, links }) => (
             <div key={title} className="flex flex-col font-manrope">
-              <span className="px-3 mb-0.5 text-xs font-semibold uppercase  text-slate-400 font-manrope">
+              <span className="px-3 mb-0.5 text-xs font-semibold text-slate-400 font-manrope">
                 {title}
               </span>
 
@@ -56,7 +56,7 @@ function Sidebar({ open, onClose }) {
                     `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton ${
                       isActive
                         ? "bg-bgButton/70 text-white"
-                        : "text-gray-700 hover:bg-bgButton/10"
+                        : "text-slate-700 hover:bg-bgButton/10"
                     }`
                   }
                 >

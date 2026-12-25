@@ -6,7 +6,7 @@ function SigninAction({
   type = "submit",
   ...props
 }) {
-  const label = mode === "signup" ? "Sign up" : "Sign in";
+  const label = mode === "signup" ? "Create Account" : "Sign in";
 
   return (
     <button

@@ -1,11 +1,18 @@
-import UpcomingActivitiesHeader from "./UpcomingActivitiesHeader";
+import UpcomingActivitiesAction from "./UpcomingActivitiesAction";
 import UpcomingActivitiesCards from "./UpcomingActivitiesCards";
 import { upcomingActivities } from "../data/upcomingActivities";
+import SectionHeader from "./SectionHeader";
 
 function UpcomingActivities() {
   return (
-    <section>
-      <UpcomingActivitiesHeader />
+    <section className="flex flex-col justify-center rounded-xl shadow-sm bg-cards-background px-3 py-2.5 mt-5">
+      <div className="flex flex-col gap-2.5">
+        <SectionHeader
+          title="Upcoming Activities"
+          subtitle="Overview of scheduled church activities and event"
+        />
+        <UpcomingActivitiesAction />
+      </div>
 
       <div className="mt-4 flex flex-col gap-2">
         {upcomingActivities.length > 0 ? (

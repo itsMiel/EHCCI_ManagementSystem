@@ -1,4 +1,4 @@
-export const PAGINATION_PAGE_SIZE = 5
+export const PAGINATION_PAGE_SIZE = 10
 
 export function getPaginationData(items, page, pageSize = PAGINATION_PAGE_SIZE) {
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize))

@@ -17,7 +17,7 @@ function UpcomingActivitiesCards({
   const toneStyle = toneStyles[tone] ?? "text-slate-600";
 
   return (
-    <div className="flex items-start gap-3 rounded-2xl  bg-cards-background shadow-xs p-4">
+    <div className="flex items-start gap-3 rounded-2xl  bg-white border border-border px-3 py-2">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white">
         <Calendar size={20} className={toneStyle} />
       </div>
@@ -32,7 +32,7 @@ function UpcomingActivitiesCards({
       </div>
 
       <span
-        className={`shrink-0 rounded-full bg-white shadow-xs px-2.5 py-1 text-xs font-medium ${toneStyle}`}
+        className={`shrink-0 rounded-full bg-white border border-border px-2.5 py-1 text-xs font-medium ${toneStyle}`}
       >
         {status}
       </span>

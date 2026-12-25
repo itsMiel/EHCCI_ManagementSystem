@@ -15,9 +15,9 @@ function CellLeaderDetails({ group, groupName }) {
         reverse
       />
 
-      <div className="mt-3.5 border-t border-border pt-2">
-        <div className="flex flex-row gap-2 items-center w-full rounded-lg border border-icon-color/20 bg-icon-bg/10 p-1.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-icon-color/70 font-manrope text-lg font-bold text-white">
+      <div className="mt-4 border-t border-border pt-2.5">
+        <div className="flex flex-row gap-2 items-center w-full rounded-xl border border-icon-color/20 bg-icon-bg/10 p-1.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-icon-color/70 font-manrope text-lg font-bold text-white">
             {groupLetter}
           </div>
 

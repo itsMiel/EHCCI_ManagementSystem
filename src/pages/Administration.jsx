@@ -74,7 +74,7 @@ function Administration() {
               setPage(1);
             }}
           />
-          <div className="mt-4 flex flex-1 flex-col gap-1.5">
+          <div className="mt-4 flex flex-col gap-1.5">
             <ServiceCard
               subtitle="Account Summary"
               label="Accounts"
@@ -100,19 +100,21 @@ function Administration() {
             />
           </div>
 
-          <div className="mt-auto pt-3">
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              totalItems={filteredAccounts.length}
-              pageSize={PAGINATION_PAGE_SIZE}
-              onPageChange={(direction) =>
-                setPage(
-                  Math.max(1, Math.min(totalPages, currentPage + direction)),
-                )
-              }
-            />
-          </div>
+          {filteredAccounts.length > 10 && (
+            <div className="mr-auto pt-3">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                totalItems={filteredAccounts.length}
+                pageSize={PAGINATION_PAGE_SIZE}
+                onPageChange={(direction) =>
+                  setPage(
+                    Math.max(1, Math.min(totalPages, currentPage + direction)),
+                  )
+                }
+              />
+            </div>
+          )}
         </div>
       </div>
 

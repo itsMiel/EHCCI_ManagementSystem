@@ -2,7 +2,7 @@ import Icon from "./Icon";
 import Profile_Avatar from "../assets/Profile_Avatar.png";
 import useIsScrolled from "../utils/shared/useIsScrolled";
 
-function Header({ onMenuClick, sidebarOpen }) {
+function Header({ onMenuClick, sidebarOpen, name }) {
   const isScrolled = useIsScrolled();
 
   return (
@@ -20,48 +20,41 @@ function Header({ onMenuClick, sidebarOpen }) {
           onClick={onMenuClick}
           className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
         >
-          <Icon name="bars" aria-hidden="true" className="text-2xl" />
+          <Icon
+            name="bars"
+            aria-hidden="true"
+            className="text-2xl scale-x-120"
+          />
         </button>
 
-        <div className="flex items-center gap-3">
-          {/* Notification */}
+        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Notifications"
             className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
           >
             <Icon name="bell" aria-hidden="true" className="text-xl" />
-            <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-red-500 ring-2 ring-white" />
+            <span className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-red-500 ring-2 ring-white" />
           </button>
 
-          {/* Divider */}
-          <span aria-hidden="true" className="h-6 w-px bg-slate-300" />
-
-          {/* User Profile */}
           <button
             type="button"
-            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg px-1 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
+            aria-label="View profile"
+            className="flex h-8 shrink-0 cursor-pointer items-center gap-2 bg-white rounded-full border border-border pl-1 pr-2.5 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgButton"
           >
-            <span className="size-8 shrink-0 overflow-hidden rounded-full">
+            <span className="size-6 shrink-0 overflow-hidden rounded-full">
               <img
                 src={Profile_Avatar}
-                alt="User profile"
+                alt=""
                 className="h-full w-full scale-[1.2] object-cover"
               />
             </span>
 
-            <span className="flex flex-col text-left leading-tight">
-              <span className="text-sm font-semibold text-slate-700">
-                Pastor
-              </span>
-              <span className="text-xs text-slate-400">Erwin</span>
+            <span className="font-manrope text-xs font-semibold text-slate-600">
+              Pastor
             </span>
 
-            <Icon
-              name="chevrondown"
-              aria-hidden="true"
-              className="text-sm text-slate-600"
-            />
+            <Icon name="chevrondown" aria-hidden="true" className="text-xs text-slate-600" />
           </button>
         </div>
       </div>

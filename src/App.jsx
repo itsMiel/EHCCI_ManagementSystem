@@ -15,13 +15,13 @@ function App() {
     <Routes>
       <Route path="/signin" element={<Signin />} />
       <Route path="/signup" element={<Signup/>} />
+      <Route path="/cell-group/:id" element={<CellGroupDetails />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/sunday-service" element={<SundayService />} />
         <Route path="/prayer-gathering" element={<PrayerGathering />} />
         <Route path="/cell-group" element={<CellGroup />} />
-        <Route path="/cell-group/:id" element={<CellGroupDetails />} />
         <Route path="/administration" element={<Administration/>} /> 
       </Route>
     </Routes>

@@ -8,7 +8,7 @@ import OverviewDropdown from "./OverviewDropdown";
 import AttendancePeriodChart from "./AttendancePeriodChart";
 import AttendanceWeeklyChart from "./AttendanceWeeklyChart";
 import { PERIODS } from "../data/overviewAction";
-
+import { attendancePeriodInfo } from "../data/attendanceOverviewData";
 const ACTIVITIES = ["Sunday Service", "Prayer Gathering"];
 
 function AttendanceOverview() {
@@ -26,7 +26,10 @@ function AttendanceOverview() {
         <OverviewAction actions={PERIODS} value={period} onChange={setPeriod} />
       </div>
 
-      <DateFilter />
+      <DateFilter 
+        subtitle="Attendance period"
+        {...attendancePeriodInfo[period]}
+      />
 
       <Legend type="attendance" />
 

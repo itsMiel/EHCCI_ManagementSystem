@@ -9,7 +9,7 @@ function SignupForm() {
   const { error, handleSubmit } = useSignupForm();
 
   return (
-    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-2.5" onSubmit={handleSubmit}>
       <div className="flex flex-col gap-1">
         <label
           htmlFor="fullname"

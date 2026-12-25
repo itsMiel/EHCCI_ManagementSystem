@@ -1,10 +1,9 @@
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
-import CellgroupStat from "./CellgroupStat";
 import CellGroupWeeklyChart from "./CellGroupWeeklyChart";
 import CellGroupPeriodChart from "./CellGroupPeriodChart";
 import OverviewDropdown from "./OverviewDropdown";
-import { cellGroupOverviewStats, GROUPS } from "../data/cellgroupData";
+import { GROUPS, periodInfo } from "../data/cellgroupData";
 import { PERIODS } from "../data/overviewAction";
 import OverviewAction from "./OverviewAction";
 import Legend from "./Legend";
@@ -21,13 +20,14 @@ function CellgroupOverview() {
         subtitle="Attendance breakdown of each Cell Group"
       />
 
-      <CellgroupStat stats={cellGroupOverviewStats} />
-
-      <div className="mt-3.5 flex justify-end items-center border-t border-border">
+      <div className="mt-2 flex justify-end items-center">
         <OverviewAction actions={PERIODS} value={period} onChange={setPeriod} />
       </div>
 
-      <DateFilter />
+      <DateFilter 
+        subtitle="Attendance period"
+        {...periodInfo[period]}
+      />
 
       <div className="flex justify-center">
         <Legend type="cellgroup" />

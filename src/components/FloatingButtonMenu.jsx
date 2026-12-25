@@ -19,7 +19,7 @@ function FloatingButtonMenu({ isOpen, onSelect, onClose, options }) {
       role="group"
       aria-label="Add options"
       aria-hidden={!isOpen}
-      className={`fixed bottom-36 right-4 z-30 flex flex-col gap-2 rounded-xl bg-white p-2 shadow-lg
+      className={`fixed bottom-20 right-10 z-30 flex flex-col gap-2 rounded-xl bg-white p-2 shadow-lg
         transition-all duration-200 ease-in-out
         ${
           isOpen

@@ -4,7 +4,7 @@ function PageBanner({ image, imageAlt, title, description }) {
       <img
         src={image}
         alt={imageAlt}
-        className="block h-30 w-full object-cover object-center sm:h-64 lg:h-80"
+        className="block h-26 w-full object-cover object-center sm:h-64 lg:h-80"
       />
 
       <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/30 to-black/50" />
@@ -13,7 +13,7 @@ function PageBanner({ image, imageAlt, title, description }) {
           <h1 className="text-xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl font-manrope">
             {title}
           </h1>
-          <p className="mt-1 max-w-xs text-xs font-normal leading-relaxed text-white font-manrope">
+          <p className="max-w-xs text-xs font-normal leading-relaxed text-white font-manrope">
             {description}
           </p>
         </div>

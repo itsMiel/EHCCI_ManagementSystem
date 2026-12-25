@@ -26,20 +26,20 @@ function CellGroupDetails() {
   } = getPaginationData(members, page);
 
   return (
-    <main className="flex min-h-dvh w-full flex-col gap-3 bg-cards-background px-2.5 pt-18">
-      <div className="flex flex-col px-2 py-3">
+    <main className="flex min-h-dvh w-full flex-col gap-3 bg-cards-background px-2.5 py-3">
+      <div className="flex flex-col px-2">
         <button
           type="button"
           onClick={() => navigate("/cell-group")}
           aria-label="Go back to Cell Group"
-          className="flex size-9 cursor-pointer items-center justify-center self-start rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
+          className="flex size-8 cursor-pointer items-center justify-center self-start rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
         >
           <ChevronLeft size={22} aria-hidden="true" />
         </button>
         <CellLeaderDetails group={group} />
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 mt-4">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-sm font-semibold text-slate-500 font-manrope">
             Cell Group Members
@@ -60,7 +60,7 @@ function CellGroupDetails() {
         </div>
       </div>
 
-      <div className="mt-auto py-3">
+      <div className="mt-auto pt-3">
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}

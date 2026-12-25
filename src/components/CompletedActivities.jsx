@@ -31,7 +31,7 @@ function CompletedActivities() {
         return (
           <div
             key={activity.id}
-            className="mt-3 flex items-center gap-3 rounded-xl border border-border bg-cards-background px-3 py-2"
+            className="mt-3 flex items-center gap-3 rounded-xl border border-border bg-white px-3 py-2.5"
           >
             <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-icon-bg/30">
               <ActivityIcon
@@ -53,7 +53,7 @@ function CompletedActivities() {
             </div>
 
             <div className="ml-auto shrink-0">
-              <CategoryBadge category="Completed" />
+              <CategoryBadge category="Completed" className="flex items-center justify-center px-2 py-1"/>
             </div>
           </div>
         );

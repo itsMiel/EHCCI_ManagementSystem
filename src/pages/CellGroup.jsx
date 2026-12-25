@@ -61,7 +61,7 @@ function CellGroup() {
           image={CellGroup_Banner}
           imageAlt="Cell group members"
           title="Cell Group"
-          description="A place where friendships grow, faith is strengthened, and lives are shared through meaningful fellowship."
+          description="Manage cell groups and fellowship activities in one place."
         />
 
         <div className="relative z-10 -mt-6 flex min-h-screen flex-col rounded-t-3xl bg-cards-background p-3 shadow-[0_-4px_10px_rgba(0,0,0,0.12)] sm:-mx-4 lg:-mx-8">
@@ -92,8 +92,8 @@ function CellGroup() {
               />
             </div>
 
-            <div className="mt-5">
-              <h2 className="mb-2 text-base font-medium text-slate-700">
+            <div className="mt-2">
+              <h2 className="mb-3 text-md font-semibold text-slate-700 font-manrope">
                 Cell Group List
               </h2>
 
@@ -113,7 +113,7 @@ function CellGroup() {
               </div>
             </div>
 
-            <div className="mt-auto pt-3">
+            <div className="mr-auto pt-3">
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}

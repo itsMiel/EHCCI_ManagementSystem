@@ -164,4 +164,23 @@ export const cellGroupOverviewStats = [
   },
 ]
 
-
+export const periodInfo = {
+  weekly: {
+    period: "This Week",
+    dateRange: "Dec 14 - 20, 2026",
+    meetingLabel: "Saturday Meeting",
+    meetingDate: "December 19, 2026",
+  },
+  monthly: {
+    period: "This Month",
+    dateRange: "December 1 - 31, 2026",
+    meetingLabel: "Total Meetings",
+    meetingDate: "4 Saturdays",
+  },
+  yearly: {
+    period: "This Year",
+    dateRange: "January - December 2026",
+    meetingLabel: "Total Meetings",
+    meetingDate: "52 Saturdays",
+  },
+};

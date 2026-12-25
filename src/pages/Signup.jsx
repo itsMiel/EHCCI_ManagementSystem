@@ -4,8 +4,8 @@ import SigninAction from "../components/SigninAction";
 
 function Signup() {
   return (
-    <main className="flex min-h-dvh bg-cream items-center justify-center px-1.5">
-      <div className="w-full max-w-sm py-5 px-3 rounded-2xl bg-cards-background shadow-lg">
+    <main className="flex min-h-dvh items-center bg-slate-100 justify-center px-1.5">
+      <div className="w-full max-w-sm py-5 px-3 rounded-2xl bg-white shadow-lg">
         <SigninHeader
           title="Create Account"
           subtitle="Create your account to get started."

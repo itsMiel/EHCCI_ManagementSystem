@@ -12,7 +12,7 @@ function CellGroupCards({
   const groupLetter = groupName?.match(/([A-E])$/i)?.[1]?.toUpperCase() ?? "A";
 
   return (
-    <div className="min-w-0 rounded-xl px-3 py-2 border border-border bg-cards-background shadow-xs">
+    <div className="min-w-0 rounded-xl px-2 py-0.5 border border-border bg-white shadow-xs">
       <div className="flex flex-col gap-3 p-2">
         <div className="flex flex-row gap-4">
           <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-border">
@@ -35,7 +35,7 @@ function CellGroupCards({
           </div>
         </div>
 
-        <div className="mt-2 mb-2 flex flex-row gap-2 items-center w-full rounded-lg border border-icon-color/20 bg-icon-bg/10 p-1.5">
+        <div className="-mt-1 flex flex-row gap-2 items-center w-full rounded-lg border border-icon-color/20 bg-icon-bg/10 p-1.5">
           <div className="flex h-10 w-10 items-center justify-center rounded-md bg-icon-color/70 font-manrope text-lg font-bold text-white">
             {groupLetter}
           </div>
@@ -50,21 +50,21 @@ function CellGroupCards({
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-border pt-3">
-          <div className="flex-col flex gap-1">
-            <h2 className="text-sm text-slate-400 leading-none font-manrope">
+        <div className="flex items-center justify-between border-t border-border pt-2">
+          <div className="flex-col flex gap-0.5">
+            <h2 className="text-xs text-slate-400 leading-none font-manrope font-semibold">
               Members
             </h2>
-            <span className="text-2xl text-slate-700 font-bold leading-none text-center font-manrope">
+            <span className="text-xl text-slate-700 font-bold leading-none text-center font-manrope">
               {members.length}
             </span>
           </div>
           <button
             type="button"
             onClick={onViewAll}
-            className="font-inter rounded-md bg-transparent border border-border px-3 py-2 text-xs font-medium text-slate-800 cursor-pointer"
+            className="font-manrope rounded-xl bg-bgButton/10  px-3.5 py-2 text-xs font-bold text-textColor cursor-pointer"
           >
-            View All
+            View
           </button>
         </div>
       </div>

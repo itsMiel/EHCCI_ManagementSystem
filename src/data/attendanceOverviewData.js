@@ -73,3 +73,26 @@ export const PRAYER_DATA = {
   monthly: PRAYER_WEEKLY,
   yearly: PRAYER_MONTHLY,
 }
+
+export const attendancePeriodInfo = {
+  weekly: {
+    period: "This Week",
+    dateRange: "Dec 21 - 27, 2026",
+    meetingLabel: "Sunday Service",
+    meetingDate: "December 27, 2026",
+  },
+
+  monthly: {
+    period: "This Month",
+    dateRange: "December 1 - 31, 2026",
+    meetingLabel: "Sunday Services",
+    meetingDate: "4 Sundays",
+  },
+
+  yearly: {
+    period: "This Year",
+    dateRange: "January - December 2026",
+    meetingLabel: "Sunday Services",
+    meetingDate: "52 Sundays",
+  },
+};

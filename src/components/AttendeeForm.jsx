@@ -33,19 +33,6 @@ function AttendeeForm({ onSubmit, onCancel }) {
       </div>
 
       <div className="mx-1.5 flex flex-col gap-1">
-        <FormField id="contact" label="Contact Number (Optional)" required>
-          <FormInput
-            id="contact"
-            type="tel"
-            name="contact"
-            value={formData.contact}
-            onChange={handleChange}
-            placeholder="Enter Contact Number"
-          />
-        </FormField>
-      </div>
-
-      <div className="mx-1.5 flex flex-col gap-1">
         <FormField id="address" label="Address" required>
           <FormInput
             id="address"
